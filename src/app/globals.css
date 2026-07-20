@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fdfbf3;
+  --surface: #ffffff;
+  --surface-muted: #f4f1e6;
+  --foreground: #14151a;
+  --muted: #55565f;
+  --ink: #14151a;
+  --border: #14151a;
+
+  --yellow: #ffc53d;
+  --coral: #ff6452;
+  --purple: #9b8afb;
+  --blue: #5b8def;
+  --pink: #ff9fc0;
+  --green: #7bd389;
+
+  --accent: var(--blue);
+  --accent-foreground: #14151a;
+
+  --shadow-offset: 4px;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-yellow: var(--yellow);
+  --color-coral: var(--coral);
+  --color-purple: var(--purple);
+  --color-blue: var(--blue);
+  --color-pink: var(--pink);
+  --color-green: var(--green);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -10px -10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-image: none;
+  }
+}
+
+/* Hand-drawn card: thick black border + hard offset shadow */
+.doodle-card {
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--ink);
+  background: var(--surface);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.doodle-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: calc(var(--shadow-offset) + 2px) calc(var(--shadow-offset) + 2px) 0 0 var(--ink);
+}
+
+.doodle-pill {
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.doodle-btn {
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 0 var(--ink);
+  font-weight: 700;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.doodle-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 0 var(--ink);
+}
+
+.doodle-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 var(--ink);
 }
