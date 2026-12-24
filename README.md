@@ -2,7 +2,7 @@
 
 nxthop (`nxthop.io`) helps people move from any industry into tech.
 
-This Next.js app includes a career-changer landing page with an email waitlist, beginner skill lessons, an entry-level certifications hub, interview prompts, a job board directory, and a resume grader.
+This Next.js app includes a career-changer landing page with an email waitlist, beginner skill lessons, an entry-level certifications hub, interview prompts, a job board directory, a resume grader, and a portfolio builder.
 
 ## Getting Started
 
@@ -20,6 +20,26 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 - `/lessons/[slug]` is a lesson detail page with takeaways, a mini-checklist, and a complete toggle.
 - `/certifications` compares six entry-level certifications and links to official or well-known free study resources.
 - Lesson and certification pages include a "Was this helpful?" form that posts to `POST /api/feedback`.
+
+## Portfolio Builder
+
+- `/portfolio-builder` grades a career-changer portfolio with a rule-based first-job checklist, previews the site, downloads a standalone HTML file, and can publish to `/p/[slug]`.
+- The grader does not require an LLM API key. An optional model layer can wrap `gradePortfolio` later.
+- Publishing needs `supabase/migrations/0003_create_portfolios.sql` applied to the Supabase project, plus the same service-role env vars as the waitlist.
+
+`POST /api/portfolios` accepts:
+
+```json
+{ "slug": "optional-custom-slug", "data": { "fullName": "Jordan Hale", "theme": "nxthop" } }
+```
+
+Expected success response:
+
+```json
+{ "slug": "jordan-hale", "url": "/p/jordan-hale", "score": 82, "grade": "B" }
+```
+
+`GET /api/portfolios/[slug]` returns the published portfolio, or `404` if it is missing.
 
 ## Lab Videos
 

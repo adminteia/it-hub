@@ -16,6 +16,7 @@ const LINKS: {
   { href: "/prompts", label: "Interview Prompts", color: "var(--blue)" },
   { href: "/job-boards", label: "Job Boards", color: "var(--coral)" },
   { href: "/resume-grader", label: "Resume Grader", color: "var(--purple)" },
+  { href: "/portfolio-builder", label: "Portfolio Builder", color: "var(--pink)" },
   {
     href: "/lab-videos",
     label: "Lab Videos",
