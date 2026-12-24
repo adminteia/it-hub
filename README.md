@@ -19,6 +19,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 - `/lessons` lists starter lessons with track filters and browser-saved completion progress.
 - `/lessons/[slug]` is a lesson detail page with takeaways, a mini-checklist, and a complete toggle.
 - `/certifications` compares six entry-level certifications and links to official or well-known free study resources.
+- Lesson and certification pages include a "Was this helpful?" form that posts to `POST /api/feedback`.
 
 ## Lab Videos
 
@@ -39,6 +40,19 @@ Expected responses:
 - `201`: `{ "ok": true, "alreadyJoined": false, "message": string }` for a new signup
 - `200`: `{ "ok": true, "alreadyJoined": true, "message": string }` when the email is already on the waitlist
 - `400` and other error statuses: `{ "ok": false, "error": string }`
+
+## Feedback
+
+Lesson pages send `contentType: "lesson"` and the lesson slug. Certification cards send `contentType: "certification"` and the certification id, such as `comptia-a-plus`.
+
+```json
+{ "contentType": "lesson" | "certification", "slug": string, "helpful": boolean, "note"?: string }
+```
+
+Expected responses:
+
+- `201`: `{ "ok": true, "message": "Thanks for the feedback!" }`
+- `400`, `503`, and `500`: `{ "ok": false, "error": string }`
 
 ## Scripts
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import FeedbackWidget from "@/components/FeedbackWidget";
 import LessonCompleteToggle from "@/components/LessonCompleteToggle";
 import {
   getLessonBySlug,
@@ -122,6 +123,8 @@ export default async function LessonDetailPage({
           <LessonCompleteToggle slug={lesson.slug} />
         </div>
       </section>
+
+      <FeedbackWidget contentType="lesson" slug={lesson.slug} />
 
       <nav
         aria-label="Lesson pagination"

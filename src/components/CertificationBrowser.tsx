@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import FeedbackWidget from "@/components/FeedbackWidget";
 import { CERTIFICATION_TRACKS, certifications } from "@/data/certifications";
 import { CertificationTrack } from "@/lib/types";
 
@@ -122,6 +123,12 @@ export default function CertificationBrowser() {
                 ))}
               </ul>
             </div>
+
+            <FeedbackWidget
+              contentType="certification"
+              slug={cert.id}
+              heading={`Was this ${cert.name} guide helpful?`}
+            />
           </article>
         ))}
       </div>
