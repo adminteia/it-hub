@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { PathBanner } from "@/components/PathArt";
+import { CorePathGrid, GemRow } from "@/components/PathTiles";
 import { CORE_PATHS, HIDDEN_GEM_PATHS } from "@/data/paths";
 
 export const metadata = {
@@ -16,24 +15,13 @@ export default function PathsPage() {
       </p>
 
       <h2 className="mt-8 font-heading text-xl font-bold">Explore IT paths</h2>
-      <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {CORE_PATHS.map((path) => (
-          <Link key={path.slug} href={`/roadmap/${path.slug}`} className="tile-card block p-2.5">
-            <PathBanner path={path} />
-            <h3 className="mt-2 px-1 font-heading text-sm font-bold">{path.name}</h3>
-            <p className="px-1 pb-1 text-xs font-medium text-muted">{path.tagline}</p>
-          </Link>
-        ))}
+      <div className="mt-3">
+        <CorePathGrid paths={CORE_PATHS} />
       </div>
 
       <h2 className="mt-8 font-heading text-xl font-bold">Hidden-gem paths</h2>
-      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {HIDDEN_GEM_PATHS.map((path) => (
-          <Link key={path.slug} href={`/roadmap/${path.slug}`} className="tile-card p-3">
-            <PathBanner path={path} square />
-            <h3 className="mt-2 text-sm font-bold">{path.name}</h3>
-          </Link>
-        ))}
+      <div className="mt-3">
+        <GemRow paths={HIDDEN_GEM_PATHS} wrap />
       </div>
     </div>
   );

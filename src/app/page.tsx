@@ -1,23 +1,26 @@
 import Link from "next/link";
 import HomeHero from "@/components/HomeHero";
-import { PathBanner } from "@/components/PathArt";
+import { CorePathGrid, GemRow } from "@/components/PathTiles";
+import { Reveal } from "@/components/motion/Reveal";
 import { CORE_PATHS, HIDDEN_GEM_PATHS } from "@/data/paths";
 
 export default function Home() {
   return (
     <div className="mx-auto max-w-3xl">
-      <h1 className="font-heading text-[2rem] font-bold leading-[1.05] tracking-tight sm:text-5xl">
-        Find your way
-        <br />
-        into IT.
-      </h1>
-      <p className="mt-3 text-sm font-medium text-muted sm:text-base">
-        Take the quiz, or tap a path to look around.
-      </p>
+      <Reveal>
+        <h1 className="font-heading text-[2rem] font-bold leading-[1.05] tracking-tight sm:text-5xl">
+          Find your way
+          <br />
+          into IT.
+        </h1>
+        <p className="mt-3 text-sm font-medium text-muted sm:text-base">
+          Take the quiz, or tap a path to look around.
+        </p>
+      </Reveal>
 
-      <div className="mt-5">
+      <Reveal delay={0.08} className="mt-5">
         <HomeHero />
-      </div>
+      </Reveal>
 
       <section className="mt-8" aria-labelledby="explore-heading">
         <div className="mb-3 flex items-end justify-between gap-3">
@@ -28,40 +31,15 @@ export default function Home() {
             See all
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {CORE_PATHS.map((path) => (
-            <Link
-              key={path.slug}
-              href={`/roadmap/${path.slug}`}
-              className="tile-card block p-2.5"
-            >
-              <PathBanner path={path} />
-              <h3 className="mt-2 px-1 font-heading text-sm font-bold sm:text-base">
-                {path.name}
-              </h3>
-              <p className="px-1 pb-1 text-xs font-medium text-muted">
-                {path.tagline}
-              </p>
-            </Link>
-          ))}
-        </div>
+        <CorePathGrid paths={CORE_PATHS} />
       </section>
 
       <section className="mt-8" aria-labelledby="gems-heading">
         <h2 id="gems-heading" className="font-heading text-xl font-bold">
           Hidden-gem paths
         </h2>
-        <div className="hide-scrollbar mt-3 flex gap-3 overflow-x-auto pb-2 lg:grid lg:grid-cols-5 lg:overflow-visible">
-          {HIDDEN_GEM_PATHS.map((path) => (
-            <Link
-              key={path.slug}
-              href={`/roadmap/${path.slug}`}
-              className="block w-[118px] shrink-0 sm:w-[132px] lg:w-auto"
-            >
-              <PathBanner path={path} square />
-              <h3 className="mt-2 text-sm font-bold leading-tight">{path.name}</h3>
-            </Link>
-          ))}
+        <div className="mt-3">
+          <GemRow paths={HIDDEN_GEM_PATHS} />
         </div>
       </section>
     </div>
