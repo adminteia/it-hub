@@ -2,28 +2,46 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { SITE_NAME } from "@/lib/brand";
+import { showLabVideos } from "@/lib/features";
 
-const LINKS = [
+const LINKS: {
+  href: string;
+  label: string;
+  color: string;
+  requiresLabVideos?: boolean;
+}[] = [
   { href: "/prompts", label: "Interview Prompts", color: "var(--blue)" },
   { href: "/job-boards", label: "Job Boards", color: "var(--coral)" },
   { href: "/resume-grader", label: "Resume Grader", color: "var(--purple)" },
-  { href: "/lab-videos", label: "Lab Videos", color: "var(--green)" },
+  {
+    href: "/lab-videos",
+    label: "Lab Videos",
+    color: "var(--green)",
+    requiresLabVideos: true,
+  },
 ];
 
 export default function NavBar() {
   const pathname = usePathname();
+  const links = LINKS.filter(
+    (link) => !link.requiresLabVideos || showLabVideos,
+  );
 
   return (
     <header className="sticky top-0 z-40 border-b-2 border-border bg-background">
-      <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-4">
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-4"
+      >
         <Link
           href="/"
           className="font-heading text-lg font-bold tracking-tight"
         >
-          IT Launchpad ⚡
+          {SITE_NAME}
         </Link>
         <ul className="flex flex-wrap items-center gap-2 text-sm">
-          {LINKS.map((link) => {
+          {links.map((link) => {
             const active = pathname.startsWith(link.href);
             return (
               <li key={link.href}>
@@ -33,6 +51,7 @@ export default function NavBar() {
                   style={{
                     background: active ? link.color : "var(--surface)",
                   }}
+                  aria-current={active ? "page" : undefined}
                 >
                   {link.label}
                 </Link>

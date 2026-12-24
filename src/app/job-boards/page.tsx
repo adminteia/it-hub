@@ -2,7 +2,7 @@ import PageHeader from "@/components/PageHeader";
 import { jobBoards } from "@/data/jobBoards";
 
 export const metadata = {
-  title: "Job Boards | IT Launchpad",
+  title: "Job Boards",
 };
 
 const CARD_COLORS = ["var(--coral)", "var(--blue)", "var(--purple)", "var(--green)"];

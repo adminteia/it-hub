@@ -93,3 +93,24 @@ body {
   transform: translate(2px, 2px);
   box-shadow: 0 0 0 0 var(--ink);
 }
+
+.doodle-input {
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 0 var(--ink);
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.doodle-input:focus-visible,
+.doodle-btn:focus-visible,
+.doodle-pill:focus-visible,
+.doodle-card:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.doodle-input:disabled,
+.doodle-btn:disabled {
+  opacity: 0.55;
+}

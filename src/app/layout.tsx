@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import NavBar from "@/components/NavBar";
+import { SITE_NAME, SITE_TAGLINE } from "@/lib/brand";
 
 const body = Plus_Jakarta_Sans({
   variable: "--font-body",
@@ -15,9 +16,11 @@ const heading = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "IT Launchpad",
-  description:
-    "A hub for entry-level IT folks: mock interview prompts, job boards, a resume grader, and lab videos.",
+  title: {
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_TAGLINE,
 };
 
 export default function RootLayout({
@@ -36,7 +39,7 @@ export default function RootLayout({
           {children}
         </main>
         <footer className="border-t-2 border-border py-6 text-center text-sm font-medium text-muted">
-          Built for the next generation of IT pros.
+          {SITE_NAME} — helping people move from any industry into tech.
         </footer>
       </body>
     </html>
