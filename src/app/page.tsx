@@ -79,6 +79,14 @@ const TOOLS: {
     color: "var(--purple)",
   },
   {
+    href: "/portfolio-builder",
+    title: "Portfolio Builder",
+    description:
+      "Grade a career-changer portfolio for first-job readiness, then download a standalone site or publish it on nxthop.",
+    cta: "Build a portfolio",
+    color: "var(--pink)",
+  },
+  {
     href: "/lab-videos",
     title: "Lab Videos",
     description:
@@ -120,8 +128,8 @@ export default function Home() {
         <p className="mt-5 max-w-2xl text-lg font-medium text-muted">
           A practical guide for people moving from any industry into tech.
           Learn the basics, compare starter certifications, practice interviews,
-          find where to apply, tighten your resume, and join the waitlist for
-          the full launch.
+          find where to apply, tighten your resume, build a first-job portfolio,
+          and join the waitlist for the full launch.
         </p>
       </section>
 
@@ -189,8 +197,8 @@ export default function Home() {
         </h2>
         <p className="mt-2 max-w-2xl font-medium text-muted">
           Start with beginner lessons and certification guidance, then use
-          interview practice, job boards, and a resume check while the rest of
-          nxthop comes online.
+          interview practice, job boards, a resume check, and the portfolio
+          builder while the rest of nxthop comes online.
         </p>
         <div className="mt-6 grid gap-6 sm:grid-cols-2">
           {tools.map((section) => (
