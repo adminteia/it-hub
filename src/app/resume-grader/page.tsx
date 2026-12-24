@@ -2,7 +2,7 @@ import PageHeader from "@/components/PageHeader";
 import ResumeGraderForm from "@/components/ResumeGraderForm";
 
 export const metadata = {
-  title: "Resume Grader | IT Launchpad",
+  title: "Resume Grader",
 };
 
 export default function ResumeGraderPage() {

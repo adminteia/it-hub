@@ -3,7 +3,7 @@ import PromptBrowser from "@/components/PromptBrowser";
 import { prompts } from "@/data/prompts";
 
 export const metadata = {
-  title: "Interview Prompts | IT Launchpad",
+  title: "Interview Prompts",
 };
 
 export default function PromptsPage() {

@@ -2,7 +2,7 @@ import PageHeader from "@/components/PageHeader";
 import { labVideos } from "@/data/labVideos";
 
 export const metadata = {
-  title: "Lab Videos | IT Launchpad",
+  title: "Lab Videos",
 };
 
 export default function LabVideosPage() {
