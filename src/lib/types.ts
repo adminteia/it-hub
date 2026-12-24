@@ -28,3 +28,52 @@ export interface LabVideo {
   embedUrl: string;
   topic: string;
 }
+
+export type LessonTrack =
+  | "Foundations"
+  | "IT Support"
+  | "Networking"
+  | "Cloud & Security";
+
+export interface LessonSection {
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
+
+export interface Lesson {
+  slug: string;
+  title: string;
+  summary: string;
+  track: LessonTrack;
+  readingMinutes: number;
+  sections: LessonSection[];
+  takeaways: string[];
+  checklist: string[];
+}
+
+export type CertificationTrack =
+  | "IT Support"
+  | "Networking"
+  | "Security"
+  | "Cloud";
+
+export interface StudyResource {
+  name: string;
+  url: string;
+  note: string;
+}
+
+export interface Certification {
+  id: string;
+  name: string;
+  issuer: string;
+  track: CertificationTrack;
+  bestFor: string;
+  examCost: string;
+  studyTime: string;
+  difficulty: string;
+  startingOrder: string;
+  summary: string;
+  resources: StudyResource[];
+}
