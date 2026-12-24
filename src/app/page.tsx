@@ -39,6 +39,22 @@ const TOOLS: {
   requiresLabVideos?: boolean;
 }[] = [
   {
+    href: "/lessons",
+    title: "Beginner Skill Lessons",
+    description:
+      "Plain-English starter lessons on IT roles, translating your experience, troubleshooting, networking, cloud, and study habits.",
+    cta: "Start a lesson",
+    color: "var(--yellow)",
+  },
+  {
+    href: "/certifications",
+    title: "Entry-Level Certifications",
+    description:
+      "Compare A+, Network+, Security+, Google IT Support, AWS Cloud Practitioner, and AZ-900, with costs, study time, and free resources.",
+    cta: "Compare certifications",
+    color: "var(--green)",
+  },
+  {
     href: "/prompts",
     title: "Interview Prompt Database",
     description:
@@ -103,8 +119,9 @@ export default function Home() {
         </div>
         <p className="mt-5 max-w-2xl text-lg font-medium text-muted">
           A practical guide for people moving from any industry into tech.
-          Practice interviews, find where to apply, tighten your resume, and
-          join the waitlist for the full launch.
+          Learn the basics, compare starter certifications, practice interviews,
+          find where to apply, tighten your resume, and join the waitlist for
+          the full launch.
         </p>
       </section>
 
@@ -171,8 +188,9 @@ export default function Home() {
           Tools you can use today
         </h2>
         <p className="mt-2 max-w-2xl font-medium text-muted">
-          Start with interview practice, job boards, and a resume check while
-          the rest of nxthop comes online.
+          Start with beginner lessons and certification guidance, then use
+          interview practice, job boards, and a resume check while the rest of
+          nxthop comes online.
         </p>
         <div className="mt-6 grid gap-6 sm:grid-cols-2">
           {tools.map((section) => (

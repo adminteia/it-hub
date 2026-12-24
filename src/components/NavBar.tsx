@@ -11,6 +11,8 @@ const LINKS: {
   color: string;
   requiresLabVideos?: boolean;
 }[] = [
+  { href: "/lessons", label: "Lessons", color: "var(--yellow)" },
+  { href: "/certifications", label: "Certifications", color: "var(--green)" },
   { href: "/prompts", label: "Interview Prompts", color: "var(--blue)" },
   { href: "/job-boards", label: "Job Boards", color: "var(--coral)" },
   { href: "/resume-grader", label: "Resume Grader", color: "var(--purple)" },

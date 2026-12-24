@@ -2,7 +2,7 @@
 
 nxthop (`nxthop.io`) helps people move from any industry into tech.
 
-This Next.js app includes a career-changer landing page with an email waitlist, plus interview prompts, a job board directory, and a resume grader.
+This Next.js app includes a career-changer landing page with an email waitlist, beginner skill lessons, an entry-level certifications hub, interview prompts, a job board directory, and a resume grader.
 
 ## Getting Started
 
@@ -13,6 +13,12 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+## Lessons and certifications
+
+- `/lessons` lists starter lessons with track filters and browser-saved completion progress.
+- `/lessons/[slug]` is a lesson detail page with takeaways, a mini-checklist, and a complete toggle.
+- `/certifications` compares six entry-level certifications and links to official or well-known free study resources.
 
 ## Lab Videos
 
