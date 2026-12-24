@@ -51,10 +51,10 @@ export default async function LessonDetailPage({
     <article>
       <p className="mb-4 text-sm font-bold">
         <Link
-          href="/lessons"
+          href="/learn"
           className="underline decoration-2 underline-offset-4"
         >
-          ← All lessons
+          ← Learn
         </Link>
       </p>
 

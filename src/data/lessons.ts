@@ -5,11 +5,23 @@ export const LESSON_TRACKS: LessonTrack[] = [
   "IT Support",
   "Networking",
   "Cloud & Security",
+  "Hidden Gems",
 ];
 
 export const lessons: Lesson[] = [
   {
     slug: "how-it-and-tech-roles-fit-together",
+    pathSlugs: [
+      "help-desk",
+      "networking",
+      "cloud",
+      "cybersecurity",
+      "medical-billing-and-coding",
+      "data-center-tech",
+      "telecom-and-voip",
+      "health-it",
+      "data-entry",
+    ],
     title: "How IT and tech roles fit together",
     summary:
       "A plain-English map of help desk, networking, cloud, security, and software jobs so you can pick a first target instead of trying to learn everything.",
@@ -66,6 +78,12 @@ export const lessons: Lesson[] = [
   },
   {
     slug: "translating-non-tech-experience",
+    pathSlugs: [
+      "help-desk",
+      "medical-billing-and-coding",
+      "health-it",
+      "data-entry",
+    ],
     title: "Translating non-tech experience into tech language",
     summary:
       "Turn the work you already do — tickets, schedules, documentation, customer conversations — into resume bullets and interview stories that IT hiring managers recognize.",
@@ -126,6 +144,13 @@ export const lessons: Lesson[] = [
   },
   {
     slug: "troubleshooting-and-ticketing-fundamentals",
+    pathSlugs: [
+      "help-desk",
+      "networking",
+      "data-center-tech",
+      "health-it",
+      "telecom-and-voip",
+    ],
     title: "Troubleshooting and ticketing fundamentals",
     summary:
       "Learn the support loop employers expect: gather facts, try one change at a time, write a useful ticket, and escalate with enough detail that the next person can continue.",
@@ -182,6 +207,7 @@ export const lessons: Lesson[] = [
   },
   {
     slug: "networking-basics-in-plain-english",
+    pathSlugs: ["networking", "telecom-and-voip", "help-desk"],
     title: "Networking basics in plain English",
     summary:
       "Understand IP addresses, DNS, Wi-Fi, and the path a request takes so you can troubleshoot “the internet is down” without memorizing the whole OSI model on day one.",
@@ -236,6 +262,7 @@ export const lessons: Lesson[] = [
   },
   {
     slug: "cloud-and-security-essentials",
+    pathSlugs: ["cloud", "cybersecurity"],
     title: "Cloud and security essentials",
     summary:
       "Get the shared vocabulary for cloud services, accounts, and basic security habits so later certifications like Security+, AZ-900, or Cloud Practitioner feel like a next step, not a new language.",
@@ -285,6 +312,17 @@ export const lessons: Lesson[] = [
   },
   {
     slug: "building-your-first-study-routine",
+    pathSlugs: [
+      "help-desk",
+      "networking",
+      "cloud",
+      "cybersecurity",
+      "medical-billing-and-coding",
+      "data-center-tech",
+      "telecom-and-voip",
+      "health-it",
+      "data-entry",
+    ],
     title: "Building your first study routine",
     summary:
       "Build a realistic weekly plan around work and family: short sessions, one certification target, practice questions, and a way to notice progress without burning out.",
@@ -341,6 +379,206 @@ export const lessons: Lesson[] = [
       "Put study blocks on your calendar.",
       "Pick one certification or lesson track as the current target.",
       "After this week, write one skill you can explain that you could not explain before.",
+    ],
+  },
+  {
+    slug: "medical-billing-and-coding-starter",
+    pathSlugs: ["medical-billing-and-coding"],
+    title: "Medical billing and coding starter",
+    summary:
+      "See how a clinic visit becomes codes and a claim, and why accuracy and privacy matter more than memorizing every code on day one.",
+    track: "Hidden Gems",
+    readingMinutes: 8,
+    sections: [
+      {
+        heading: "A claim is a translation job",
+        paragraphs: [
+          "A provider documents what happened. A coder turns that note into diagnosis and procedure codes. A biller sends the claim, watches the payer response, and works denials. You do not need to know every code before you start learning the flow.",
+        ],
+      },
+      {
+        heading: "The three code sets you will hear first",
+        paragraphs: [
+          "Beginners usually meet these three names. Learn what each one is for before you drill flashcards.",
+        ],
+        bullets: [
+          "ICD-10-CM: why the patient was seen, the diagnosis.",
+          "CPT: what was done, the procedure or service.",
+          "HCPCS: supplies, drugs, and services that CPT does not cover.",
+        ],
+      },
+      {
+        heading: "Privacy is part of the job",
+        paragraphs: [
+          "Billing work uses protected health information. Do not paste real charts into study chats, and do not take screenshots of live systems. Practice on sample records only.",
+        ],
+      },
+    ],
+    takeaways: [
+      "Coding and billing are different seats on the same revenue-cycle path.",
+      "Learn the claim flow before you chase every code.",
+      "HIPAA habits are job skills, not extra credit.",
+    ],
+    checklist: [
+      "Draw the path from visit to payment in five boxes.",
+      "Write one sentence each for ICD-10, CPT, and HCPCS.",
+      "List two privacy rules you would follow with sample records.",
+    ],
+  },
+  {
+    slug: "data-center-tech-starter",
+    pathSlugs: ["data-center-tech"],
+    title: "Data center tech starter",
+    summary:
+      "Learn what a data center technician actually does on a shift: tickets, racks, cables, hardware swaps, and following a careful procedure.",
+    track: "Hidden Gems",
+    readingMinutes: 7,
+    sections: [
+      {
+        heading: "The building is the computer",
+        paragraphs: [
+          "A data center is a secured building full of racks, power, and cooling. Technicians install gear, replace failed parts, run cables, and close tickets. The work is physical and procedural.",
+        ],
+      },
+      {
+        heading: "Tickets and remote hands",
+        paragraphs: [
+          "A customer or another team opens a ticket. You follow the steps, confirm the rack and device, make the change, and write down what you did. Remote hands means you are the person on site for someone who is not.",
+        ],
+      },
+      {
+        heading: "Safety is not optional",
+        paragraphs: [
+          "ESD straps, lifting help, and never guessing on power are part of looking hireable. Trades, warehouse, and military process work transfer well if you can describe them.",
+        ],
+      },
+    ],
+    takeaways: [
+      "Data center work is hands-on IT operations, not only cloud dashboards.",
+      "Clear tickets and careful procedure are the daily craft.",
+      "Shift work is common, so ask about hours early.",
+    ],
+    checklist: [
+      "Name three tasks a data center tech might do in one shift.",
+      "Explain remote hands in one sentence.",
+      "List two safety habits you would mention in an interview.",
+    ],
+  },
+  {
+    slug: "telecom-and-voip-starter",
+    pathSlugs: ["telecom-and-voip"],
+    title: "Telecom and VoIP starter",
+    summary:
+      "Follow a business phone call from handset to provider, and practice the first checks when someone says the phones are down.",
+    track: "Hidden Gems",
+    readingMinutes: 7,
+    sections: [
+      {
+        heading: "Voice rides on the network",
+        paragraphs: [
+          "Modern office phones are usually VoIP: the call travels as data. If the network is unhealthy, the phones sound unhealthy. You still start with the user: which phone, what they heard, and whether one person or the whole office is affected.",
+        ],
+      },
+      {
+        heading: "Common first tickets",
+        paragraphs: [
+          "These show up constantly. You do not need to be a phone-system engineer to start sorting them.",
+        ],
+        bullets: [
+          "The handset has no power or will not register.",
+          "The caller hears you, but you cannot hear them.",
+          "Softphone app works on Wi-Fi but not on a headset.",
+          "The whole site lost inbound calls after a circuit change.",
+        ],
+      },
+    ],
+    takeaways: [
+      "VoIP support is networking plus customer troubleshooting.",
+      "Ask whether the problem is one phone or the whole site.",
+      "Field and retail troubleshooting experience transfers well.",
+    ],
+    checklist: [
+      "Sketch handset, local network, and provider as three hops.",
+      "Write the first three questions you would ask on a phones-down ticket.",
+      "Decide whether Network+ belongs on your near-term list.",
+    ],
+  },
+  {
+    slug: "health-it-starter",
+    pathSlugs: ["health-it"],
+    title: "Health IT starter",
+    summary:
+      "See how clinic tech support differs from a generic help desk: EHRs, shared devices, downtime, and privacy.",
+    track: "Hidden Gems",
+    readingMinutes: 8,
+    sections: [
+      {
+        heading: "The chart is the workplace",
+        paragraphs: [
+          "Health IT support keeps electronic health records, printers, scanners, badges, and clinic Wi-Fi working. When those fail, patient care slows down. Calm communication matters as much as the fix.",
+        ],
+      },
+      {
+        heading: "Downtime is a real scenario",
+        paragraphs: [
+          "Clinics plan for EHR downtime. Support staff help people switch to the backup process and then recover cleanly. If you have worked a clinic front desk or floor, you already know why this matters.",
+        ],
+      },
+      {
+        heading: "Privacy shows up in ordinary tickets",
+        paragraphs: [
+          "A screenshot of a chart, a shared login, or a conversation in a hallway can become a privacy incident. Health IT staff are expected to notice that, not only reset the password.",
+        ],
+      },
+    ],
+    takeaways: [
+      "Health IT is support work with clinical urgency and privacy rules.",
+      "Healthcare experience is a hiring advantage when you translate it.",
+      "EHR vendor training often happens after you are hired.",
+    ],
+    checklist: [
+      "Name four tools a clinic support tech might touch in a day.",
+      "Write one downtime question you would ask a nurse or front-desk lead.",
+      "List two privacy mistakes to avoid on a live ticket.",
+    ],
+  },
+  {
+    slug: "data-entry-starter",
+    pathSlugs: ["data-entry"],
+    title: "Data entry starter",
+    summary:
+      "Build the habits entry-level records jobs actually test: accuracy, speed, consistent formats, and not leaking personal data.",
+    track: "Hidden Gems",
+    readingMinutes: 6,
+    sections: [
+      {
+        heading: "Accuracy first",
+        paragraphs: [
+          "Employers can train a format. They cannot easily train someone who rushes and leaves silent errors. Practice copying records slowly enough that you catch swapped digits and missing fields.",
+        ],
+      },
+      {
+        heading: "Spreadsheets are the usual desk",
+        paragraphs: [
+          "Many data entry jobs live in Excel, Google Sheets, or a web form. Keep columns consistent, do not invent values, and flag anything that does not match the source.",
+        ],
+      },
+      {
+        heading: "Use it as a bridge if you want",
+        paragraphs: [
+          "Data entry can be the job that pays you while you study help desk, billing, or health IT. Keep one next path in view so the role stays a step, not a stall.",
+        ],
+      },
+    ],
+    takeaways: [
+      "Accuracy beats raw speed at the start.",
+      "Spreadsheet hygiene is a hireable skill.",
+      "Data entry can fund the next, longer IT path.",
+    ],
+    checklist: [
+      "Take a free typing test and write down speed and accuracy.",
+      "Clean a 20-row sample sheet and note every check you made.",
+      "Pick one next path if data entry is a bridge for you.",
     ],
   },
 ];

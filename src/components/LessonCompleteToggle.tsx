@@ -11,7 +11,10 @@ export default function LessonCompleteToggle({ slug }: { slug: string }) {
       type="button"
       onClick={() => setLessonComplete(slug, !isComplete)}
       className="doodle-btn px-4 py-2 text-sm"
-      style={{ background: isComplete ? "var(--green)" : "var(--yellow)" }}
+      style={{
+        background: isComplete ? "var(--green)" : "var(--yellow)",
+        color: "#14151a",
+      }}
       aria-pressed={isComplete}
     >
       {isComplete ? "Lesson complete" : "Mark lesson complete"}

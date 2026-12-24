@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import NavBar from "@/components/NavBar";
+import AppChrome from "@/components/AppChrome";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/brand";
+import { THEME_BOOTSTRAP_SCRIPT } from "@/lib/theme";
 
 const body = Plus_Jakarta_Sans({
   variable: "--font-body",
@@ -31,16 +32,19 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
       className={`${body.variable} ${heading.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
-        <NavBar />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-10">
-          {children}
-        </main>
-        <footer className="border-t-2 border-border py-6 text-center text-sm font-medium text-muted">
-          {SITE_NAME} — helping people move from any industry into tech.
-        </footer>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: THEME_BOOTSTRAP_SCRIPT,
+          }}
+        />
+      </head>
+      <body className="flex min-h-full flex-col bg-background text-foreground">
+        <AppChrome>{children}</AppChrome>
       </body>
     </html>
   );
