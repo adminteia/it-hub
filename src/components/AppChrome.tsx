@@ -99,7 +99,7 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
           <Link
             href="/"
-            className="font-heading text-[1.35rem] font-bold tracking-tight"
+            className="font-heading text-[1.6rem] normal-case tracking-tight"
           >
             nxthop<span className="text-coral">.</span>
           </Link>
