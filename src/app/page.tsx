@@ -11,7 +11,7 @@ export default function Home() {
         <h1 className="font-heading text-[2rem] font-bold leading-[1.05] tracking-tight sm:text-5xl">
           Find your way
           <br />
-          into IT.
+          into <span className="font-accent text-coral">IT.</span>
         </h1>
         <p className="mt-3 text-sm font-medium text-muted sm:text-base">
           Take the quiz, or tap a path to look around.
