@@ -5,16 +5,16 @@ import AppChrome from "@/components/AppChrome";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/brand";
 import { THEME_BOOTSTRAP_SCRIPT } from "@/lib/theme";
 
-/* Teia picked the "sporty" pairing: tall condensed capitals for headings,
-   like a team jersey or a sneaker ad, with plain Barlow for reading. */
+/* Barlow carries the whole site, so it reads like a polished career product.
+   The condensed capitals Teia liked are kept for the big display lines only. */
 const body = Barlow({
   variable: "--font-body",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const heading = Barlow_Condensed({
-  variable: "--font-heading",
+const display = Barlow_Condensed({
+  variable: "--font-display",
   subsets: ["latin"],
   weight: ["700", "800"],
 });
@@ -37,7 +37,7 @@ export default function RootLayout({
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${body.variable} ${heading.variable} h-full antialiased`}
+      className={`${body.variable} ${display.variable} h-full antialiased`}
     >
       <head>
         <script

@@ -97,7 +97,7 @@ export default function HomeHero() {
           <span className="block text-[11px] font-bold uppercase tracking-[0.16em] opacity-70">
             Start here
           </span>
-          <span className="mt-1 block font-heading text-[1.9rem] leading-[0.95] sm:text-[2.4rem]">
+          <span className="mt-1 block font-display text-[1.9rem] leading-[0.95] sm:text-[2.4rem]">
             Take the
             <br />
             2-minute quiz

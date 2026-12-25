@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <div className="mx-auto max-w-3xl">
       <Reveal>
-        <h1 className="font-heading text-[2.75rem] leading-[0.95] sm:text-6xl">
+        <h1 className="font-display text-[2.75rem] leading-[0.95] sm:text-6xl">
           Find your way
           <br />
           into <span className="text-coral">IT.</span>
@@ -24,7 +24,7 @@ export default function Home() {
 
       <section className="mt-8" aria-labelledby="explore-heading">
         <div className="mb-3 flex items-end justify-between gap-3">
-          <h2 id="explore-heading" className="font-heading text-2xl">
+          <h2 id="explore-heading" className="font-heading text-xl">
             Explore IT paths
           </h2>
           <Link href="/paths" className="text-sm font-semibold text-muted">
@@ -35,7 +35,7 @@ export default function Home() {
       </section>
 
       <section className="mt-8" aria-labelledby="gems-heading">
-        <h2 id="gems-heading" className="font-heading text-2xl">
+        <h2 id="gems-heading" className="font-heading text-xl">
           Hidden-gem paths
         </h2>
         <div className="mt-3">

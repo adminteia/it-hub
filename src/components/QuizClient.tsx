@@ -114,7 +114,7 @@ function Reveal({ result }: { result: QuizResult }) {
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-coral">
             Your best fit
           </p>
-          <h1 className="mt-1 font-heading text-4xl sm:text-5xl">
+          <h1 className="mt-1 font-heading text-3xl sm:text-4xl">
             {match.name}
           </h1>
           <p className="mx-auto mt-2 max-w-md text-sm font-medium text-muted">
@@ -306,7 +306,7 @@ export default function QuizClient() {
           exit="exit"
           transition={{ duration: 0.3, ease: EASE }}
         >
-          <h1 className="mt-3 font-heading text-[2.2rem] leading-[1] sm:text-[3rem]">
+          <h1 className="mt-3 font-heading text-[1.75rem] leading-[1.15] sm:text-[2.25rem]">
             {question.prompt}
           </h1>
           <p className="mt-3 text-base font-medium text-muted sm:text-lg">
