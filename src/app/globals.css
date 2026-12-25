@@ -75,6 +75,7 @@
   --color-green: var(--green);
   --font-sans: var(--font-body);
   --font-heading: var(--font-heading);
+  --font-accent: var(--font-accent);
 }
 
 html,
@@ -189,4 +190,19 @@ button:focus-visible {
 
 .safe-bottom {
   padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+
+/* Wide, heavy headings: the poster look that sets nxthop apart. */
+.font-heading {
+  font-stretch: 118%;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.font-accent {
+  font-family: var(--font-accent), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
 }

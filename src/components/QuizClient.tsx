@@ -10,7 +10,6 @@ import { QUIZ_QUESTIONS, scoreQuiz } from "@/data/quiz";
 import { persistQuizResult, type QuizResult } from "@/lib/quizProgress";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const LETTERS = ["A", "B", "C", "D", "E", "F"];
 
 const slide = {
   enter: (dir: number) => ({ opacity: 0, x: dir * 48 }),
@@ -253,37 +252,48 @@ export default function QuizClient() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-1.5" aria-hidden="true">
+        {QUIZ_QUESTIONS.map((q, i) => (
+          <div
+            key={q.id}
+            className="h-1 flex-1 overflow-hidden rounded-full bg-[var(--surface-muted)]"
+          >
+            <motion.div
+              className="h-full bg-coral"
+              initial={false}
+              animate={{
+                width: i < step || (i === step && selected) ? "100%" : "0%",
+              }}
+              transition={{ duration: 0.35, ease: EASE }}
+            />
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-5 flex items-baseline justify-between">
+        <p
+          className="font-heading text-sm tabular-nums"
+          aria-label={`Question ${step + 1} of ${total}`}
+        >
+          <span className="text-coral">
+            {String(step + 1).padStart(2, "0")}
+          </span>
+          <span className="text-muted">
+            {" "}
+            / {String(total).padStart(2, "0")}
+          </span>
+        </p>
         <button
           type="button"
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--surface-muted)] text-sm font-bold disabled:opacity-30"
+          className="text-sm font-semibold text-muted underline-offset-4 hover:underline disabled:invisible"
           onClick={() => {
             setDir(-1);
             setStep((s) => Math.max(0, s - 1));
           }}
           disabled={step === 0}
-          aria-label="Previous question"
         >
-          ←
+          Back
         </button>
-        <div
-          className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--surface-muted)]"
-          role="progressbar"
-          aria-valuemin={0}
-          aria-valuemax={total}
-          aria-valuenow={step + 1}
-        >
-          <motion.div
-            className="h-full rounded-full bg-coral"
-            animate={{
-              width: `${((step + (selected ? 1 : 0.35)) / total) * 100}%`,
-            }}
-            transition={{ type: "spring", stiffness: 120, damping: 20 }}
-          />
-        </div>
-        <span className="w-10 text-right text-xs font-bold tabular-nums text-muted">
-          {step + 1}/{total}
-        </span>
       </div>
 
       <AnimatePresence mode="wait" custom={dir} initial={false}>
@@ -296,14 +306,15 @@ export default function QuizClient() {
           exit="exit"
           transition={{ duration: 0.3, ease: EASE }}
         >
-          <h1 className="mt-7 font-heading text-[1.7rem] font-bold leading-tight sm:text-3xl">
+          <h1 className="mt-3 font-heading text-[1.85rem] leading-[1.08] sm:text-[2.6rem]">
             {question.prompt}
           </h1>
-          <p className="mt-2 text-sm font-medium text-muted">
+          <p className="mt-3 font-accent text-lg text-muted sm:text-xl">
             {question.helper}
           </p>
-          <motion.div
-            className="mt-6 grid gap-3"
+
+          <motion.ul
+            className="mt-7 border-t border-[var(--border)]"
             initial="hidden"
             animate="show"
             variants={{
@@ -313,49 +324,59 @@ export default function QuizClient() {
               },
             }}
           >
-            {question.options.map((option, i) => {
+            {question.options.map((option) => {
               const active = selected === option.id;
               return (
-                <motion.button
+                <motion.li
                   key={option.id}
-                  type="button"
-                  onClick={() => choose(option.id)}
+                  className="border-b border-[var(--border)]"
                   variants={{
                     hidden: { opacity: 0, y: 10 },
                     show: { opacity: 1, y: 0 },
                   }}
-                  whileTap={{ scale: 0.98 }}
-                  className="tile-card flex items-center gap-3 p-3.5 text-left text-sm font-bold sm:p-4 sm:text-base"
-                  style={{
-                    borderColor: active ? "var(--coral)" : "var(--border)",
-                    background: active
-                      ? "color-mix(in srgb, var(--coral) 16%, var(--surface))"
-                      : "var(--surface)",
-                  }}
-                  aria-pressed={active}
                 >
-                  <span
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-bold transition-colors"
-                    style={{
-                      background: active
-                        ? "var(--coral)"
-                        : "var(--surface-muted)",
-                      color: active ? "#14151a" : "var(--muted)",
-                    }}
-                    aria-hidden="true"
+                  <button
+                    type="button"
+                    onClick={() => choose(option.id)}
+                    aria-pressed={active}
+                    className="group relative flex w-full items-center justify-between gap-4 overflow-hidden py-4 text-left sm:py-5"
                   >
-                    {active ? "✓" : LETTERS[i]}
-                  </span>
-                  {option.label}
-                </motion.button>
+                    {active && (
+                      <motion.span
+                        layoutId="quiz-pick"
+                        className="absolute inset-0 -mx-3 rounded-2xl bg-coral sm:-mx-4"
+                        transition={{
+                          type: "spring",
+                          stiffness: 500,
+                          damping: 38,
+                        }}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span
+                      className={`relative text-[1.05rem] font-semibold leading-snug transition-colors sm:text-lg ${
+                        active ? "text-[#14151a]" : ""
+                      }`}
+                    >
+                      {option.label}
+                    </span>
+                    <span
+                      className={`relative shrink-0 text-lg transition-all duration-300 ${
+                        active
+                          ? "translate-x-0 text-[#14151a] opacity-100"
+                          : "-translate-x-2 text-coral opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                      }`}
+                      aria-hidden="true"
+                    >
+                      →
+                    </span>
+                  </button>
+                </motion.li>
               );
             })}
-          </motion.div>
+          </motion.ul>
         </motion.div>
       </AnimatePresence>
-      <p className="mt-6 text-center text-xs font-medium text-muted">
-        Tap an answer to keep going.
-      </p>
     </div>
   );
 }

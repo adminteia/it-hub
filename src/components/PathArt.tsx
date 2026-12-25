@@ -312,7 +312,7 @@ export function PathCover({
           <span className="block text-[9px] font-bold uppercase tracking-[0.18em] text-[#14151a] opacity-70">
             {path.group === "core" ? "Core path" : "Hidden gem"}
           </span>
-          <span className="block font-heading text-[15px] font-bold leading-tight text-[#14151a]">
+          <span className="block font-heading text-[14px] leading-[1.1] text-[#14151a]" style={{ fontStretch: "105%" }}>
             {path.shortName}
           </span>
         </div>
