@@ -1,3 +1,4 @@
+import ArrowRelay from "@/components/ArrowRelay";
 import PageHeader from "@/components/PageHeader";
 import { jobBoards } from "@/data/jobBoards";
 
@@ -22,7 +23,7 @@ export default function JobBoardsPage() {
             href={board.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="doodle-card group flex flex-col justify-between p-5"
+            className="doodle-card arrow-relay-host group flex flex-col justify-between p-5"
           >
             <div>
               <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
@@ -36,8 +37,9 @@ export default function JobBoardsPage() {
               </div>
               <p className="text-sm font-medium text-muted">{board.description}</p>
             </div>
-            <span className="mt-4 text-sm font-bold underline decoration-2 underline-offset-4">
-              Visit site →
+            <span className="pen-link mt-4 inline-flex items-center gap-1 text-sm font-bold">
+              Visit site
+              <ArrowRelay />
             </span>
           </a>
         ))}

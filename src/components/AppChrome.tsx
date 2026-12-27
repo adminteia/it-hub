@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useHopBox } from "@/components/HopIndicator";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useLocalSession } from "@/lib/session";
 
@@ -19,7 +20,7 @@ function TabIcon({
   name: (typeof TABS)[number]["icon"];
   active: boolean;
 }) {
-  const color = active ? "var(--coral)" : "var(--muted)";
+  const color = active ? "var(--coral-text)" : "var(--muted)";
   const common = {
     fill: "none",
     stroke: color,
@@ -80,6 +81,9 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const session = useLocalSession();
   const hostedPortfolio = pathname.startsWith("/p/");
+  const activeTab =
+    TABS.find((tab) => isActive(pathname, tab.href))?.href ?? "/";
+  const { rootRef, box } = useHopBox<HTMLUListElement>(activeTab, pathname);
 
   if (hostedPortfolio) {
     return (
@@ -117,15 +121,27 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
         aria-label="Primary"
         className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--nav-bg)] backdrop-blur"
       >
-        <ul className="mx-auto grid max-w-5xl grid-cols-4 px-2 pb-[env(safe-area-inset-bottom)] pt-2">
+        <ul
+          ref={rootRef}
+          className="relative mx-auto grid max-w-5xl grid-cols-4 px-2 pb-[env(safe-area-inset-bottom)] pt-2"
+        >
+          <span
+            className={`tab-hop${box.ready ? " is-ready" : ""}`}
+            style={{
+              width: Math.max(28, box.w * 0.38),
+              transform: `translateX(${box.x + box.w / 2 - Math.max(28, box.w * 0.38) / 2}px)`,
+            }}
+            aria-hidden="true"
+          />
           {TABS.map((tab) => {
             const active = isActive(pathname, tab.href);
             return (
               <li key={tab.href}>
                 <Link
                   href={tab.href}
+                  data-hop={tab.href}
                   className="flex flex-col items-center gap-1 px-1 py-1 text-[11px] font-bold"
-                  style={{ color: active ? "var(--coral)" : "var(--muted)" }}
+                  style={{ color: active ? "var(--coral-text)" : "var(--muted)" }}
                   aria-current={active ? "page" : undefined}
                 >
                   <TabIcon name={tab.icon} active={active} />

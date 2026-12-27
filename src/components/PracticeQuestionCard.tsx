@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import PlusCross from "@/components/PlusCross";
 import type { PracticeQuestion } from "@/data/learn";
 
 export default function PracticeQuestionCard({
@@ -9,6 +10,7 @@ export default function PracticeQuestionCard({
   question: PracticeQuestion;
 }) {
   const [selected, setSelected] = useState<string | null>(null);
+  const [showExplanation, setShowExplanation] = useState(true);
   const answered = selected !== null;
   const correct = selected === question.answerId;
 
@@ -29,7 +31,10 @@ export default function PracticeQuestionCard({
               key={choice.id}
               type="button"
               disabled={answered}
-              onClick={() => setSelected(choice.id)}
+              onClick={() => {
+                setSelected(choice.id);
+                setShowExplanation(true);
+              }}
               className="rounded-2xl px-3 py-2 text-left text-sm font-semibold"
               style={{ background }}
             >
@@ -39,10 +44,22 @@ export default function PracticeQuestionCard({
         })}
       </div>
       {answered ? (
-        <p className="mt-3 text-sm font-medium text-muted">
-          {correct ? "Correct. " : "Not quite. "}
-          {question.explanation}
-        </p>
+        <div className="mt-3">
+          <button
+            type="button"
+            className="inline-flex items-center gap-2 text-sm font-bold"
+            aria-expanded={showExplanation}
+            onClick={() => setShowExplanation((open) => !open)}
+          >
+            <PlusCross open={showExplanation} />
+            {correct ? "Correct" : "Not quite"} · Explanation
+          </button>
+          {showExplanation ? (
+            <p className="mt-2 text-sm font-medium text-muted">
+              {question.explanation}
+            </p>
+          ) : null}
+        </div>
       ) : null}
     </article>
   );

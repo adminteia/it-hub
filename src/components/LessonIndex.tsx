@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import ArrowRelay from "@/components/ArrowRelay";
 import { LESSON_TRACKS, lessons } from "@/data/lessons";
 import { useCompletedLessons } from "@/lib/lessonProgress";
 import { LessonTrack } from "@/lib/types";
@@ -104,7 +105,7 @@ export default function LessonIndex() {
             <Link
               key={lesson.slug}
               href={`/lessons/${lesson.slug}`}
-              className="doodle-card group flex flex-col justify-between p-5"
+              className="doodle-card arrow-relay-host group flex flex-col justify-between p-5"
             >
               <div>
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -134,8 +135,9 @@ export default function LessonIndex() {
                 >
                   {isComplete ? "Complete" : "Not started"}
                 </span>
-                <span className="text-sm font-bold underline decoration-2 underline-offset-4">
-                  Open lesson →
+                <span className="pen-link inline-flex items-center gap-1 text-sm font-bold">
+                  Open lesson
+                  <ArrowRelay />
                 </span>
               </div>
             </Link>

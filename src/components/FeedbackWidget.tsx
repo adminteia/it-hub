@@ -107,6 +107,14 @@ export default function FeedbackWidget({
         <h2 id={headingId} className="font-heading text-lg font-bold">
           {heading}
         </h2>
+        <button
+          type="button"
+          disabled
+          className="doodle-btn sent-btn is-sent mt-3 px-4 py-2 text-sm"
+        >
+          <span aria-hidden="true">✓</span>
+          Sent!
+        </button>
         <p role="status" aria-live="polite" className="mt-3 text-sm font-bold">
           {statusMessage}
         </p>
@@ -202,7 +210,7 @@ export default function FeedbackWidget({
         <button
           type="submit"
           disabled={loading}
-          className="doodle-btn on-accent mt-4 px-4 py-2 text-sm disabled:cursor-not-allowed"
+          className="doodle-btn on-accent sent-btn mt-4 px-4 py-2 text-sm disabled:cursor-not-allowed"
           style={{ background: "var(--yellow)" }}
         >
           {loading ? "Sending…" : "Send feedback"}

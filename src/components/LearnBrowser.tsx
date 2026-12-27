@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
+import { HopPill, useHopBox } from "@/components/HopIndicator";
 import PracticeQuestionCard from "@/components/PracticeQuestionCard";
 import { lessons } from "@/data/lessons";
 import {
@@ -18,6 +19,7 @@ export default function LearnBrowser({
 }) {
   const selected: PathSlug | "all" =
     initialPath && isPathSlug(initialPath) ? initialPath : "all";
+  const { rootRef, box } = useHopBox<HTMLDivElement>(selected);
 
   const filteredLessons = useMemo(() => {
     if (selected === "all") return lessons;
@@ -36,12 +38,22 @@ export default function LearnBrowser({
         free and sponsored training. Every path on nxthop is free.
       </p>
 
-      <div className="hide-scrollbar mt-5 flex gap-2 overflow-x-auto pb-1">
+      <div
+        ref={rootRef}
+        className="hop-track hide-scrollbar mt-5 flex gap-2 overflow-x-auto pb-1"
+      >
+        <HopPill box={box} />
         <Link
           href="/learn"
+          data-hop="all"
           className="shrink-0 rounded-full px-3 py-1.5 text-xs font-bold"
           style={{
-            background: selected === "all" ? "var(--coral)" : "var(--surface)",
+            background:
+              selected === "all"
+                ? box.ready
+                  ? "transparent"
+                  : "var(--coral)"
+                : "var(--surface)",
             color: selected === "all" ? "#14151a" : "var(--foreground)",
           }}
         >
@@ -53,9 +65,14 @@ export default function LearnBrowser({
             <Link
               key={path.slug}
               href={`/learn?path=${path.slug}`}
+              data-hop={path.slug}
               className="shrink-0 rounded-full px-3 py-1.5 text-xs font-bold"
               style={{
-                background: active ? "var(--coral)" : "var(--surface)",
+                background: active
+                  ? box.ready
+                    ? "transparent"
+                    : "var(--coral)"
+                  : "var(--surface)",
                 color: active ? "#14151a" : "var(--foreground)",
               }}
             >
@@ -96,7 +113,7 @@ export default function LearnBrowser({
                 href={guide.officialUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-coral"
+                className="pen-link mt-3 inline-flex items-center gap-2 text-sm font-bold text-coral"
               >
                 Official study guide
                 <span className="rounded-full bg-[var(--surface-muted)] px-2 py-0.5 text-[10px] font-bold text-foreground">

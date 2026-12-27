@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ArrowRelay from "@/components/ArrowRelay";
 import ThemeToggle from "@/components/ThemeToggle";
 import { getPathBySlug } from "@/data/paths";
 import { getRoadmapBySlug } from "@/data/roadmaps";
@@ -65,15 +66,16 @@ export default function ProfileClient() {
             </p>
             <Link
               href={`/roadmap/${path.slug}`}
-              className="mt-3 inline-flex text-sm font-bold text-coral"
+              className="pen-link arrow-relay-host mt-3 inline-flex items-center gap-1 text-sm font-bold text-coral"
             >
-              Open roadmap →
+              Open roadmap
+              <ArrowRelay />
             </Link>
           </>
         ) : (
           <p className="mt-2 text-sm font-medium text-muted">
             No quiz result yet.{" "}
-            <Link href="/quiz" className="font-bold text-coral">
+            <Link href="/quiz" className="pen-link font-bold text-coral">
               Take the 2-minute quiz
             </Link>
           </p>
@@ -87,8 +89,9 @@ export default function ProfileClient() {
           {completedLessons.length === 1 ? "" : "s"} marked complete in this
           browser.
         </p>
-        <Link href="/learn" className="mt-3 inline-flex text-sm font-bold text-coral">
-          Go to Learn →
+        <Link href="/learn" className="pen-link arrow-relay-host mt-3 inline-flex items-center gap-1 text-sm font-bold text-coral">
+          Go to Learn
+          <ArrowRelay />
         </Link>
       </section>
 
@@ -110,9 +113,10 @@ export default function ProfileClient() {
         </p>
         <Link
           href="/portfolio-builder"
-          className="mt-3 inline-flex text-sm font-bold text-coral"
+          className="pen-link arrow-relay-host mt-3 inline-flex items-center gap-1 text-sm font-bold text-coral"
         >
-          Open Portfolio Builder →
+          Open Portfolio Builder
+          <ArrowRelay />
         </Link>
       </section>
 
