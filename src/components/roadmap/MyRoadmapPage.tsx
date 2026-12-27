@@ -160,10 +160,8 @@ export default function MyRoadmapPage() {
         body: JSON.stringify({
           email: trimmed,
           pathSlug,
-          pathTitle: roadmap.title,
           hoursPerWeek: pace,
           checkedTaskIds: checked,
-          summary: `${roadmap.title}. ${checked.length} of ${flat.length} tasks done. ${hoursLeft(roadmap.certStop)} hours left toward ${roadmap.certLabel}.`,
         }),
       });
       const payload: unknown = await response.json().catch(() => null);

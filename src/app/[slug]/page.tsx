@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import PathPageView from "@/components/paths/PathPageView";
+import PathPage from "@/components/path/PathPage";
 import {
   getPathPage,
   isPathPageSlug,
@@ -22,12 +22,12 @@ export async function generateMetadata({
   const page = getPathPage(slug);
   if (!page) return { title: "Path not found" };
   return {
-    title: `${page.name} path`,
+    title: `${page.title} path`,
     description: page.intro,
   };
 }
 
-export default async function PathRoutePage({
+export default async function PathDetailPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -36,5 +36,5 @@ export default async function PathRoutePage({
   if (!isPathPageSlug(slug)) notFound();
   const page = getPathPage(slug);
   if (!page) notFound();
-  return <PathPageView page={page} />;
+  return <PathPage page={page} />;
 }

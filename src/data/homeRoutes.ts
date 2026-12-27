@@ -206,7 +206,7 @@ export const HOME_PEOPLE: Record<HomeAudience, HomeBackground[]> = {
       b: [
         "web",
         "Web designer",
-        "Learn HTML, CSS and accessibility. Median pay $99,520.",
+        "Learn HTML, CSS and accessibility. Median pay $104,000.",
       ],
     },
     {
