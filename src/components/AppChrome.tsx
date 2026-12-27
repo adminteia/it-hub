@@ -93,6 +93,10 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
     );
   }
 
+  if (pathname === "/") {
+    return <>{children}</>;
+  }
+
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--nav-bg)] backdrop-blur">

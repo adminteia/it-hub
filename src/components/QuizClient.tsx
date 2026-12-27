@@ -1,16 +1,40 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import ArrowRelay from "@/components/ArrowRelay";
+import {
+  BACKGROUND_QUIZ_PREFILL,
+  getHomeBackground,
+  isHomeBackgroundId,
+} from "@/data/homeRoutes";
 import { getPathBySlug } from "@/data/paths";
 import { QUIZ_QUESTIONS, scoreQuiz } from "@/data/quiz";
 import { persistQuizResult, type QuizResult } from "@/lib/quizProgress";
 
-export default function QuizClient() {
+export default function QuizClient({
+  initialBackground = null,
+}: {
+  initialBackground?: string | null;
+}) {
+  const background =
+    initialBackground && isHomeBackgroundId(initialBackground)
+      ? getHomeBackground(initialBackground)
+      : undefined;
   const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [answers, setAnswers] = useState<Record<string, string>>(() =>
+    background ? { ...BACKGROUND_QUIZ_PREFILL[background.id] } : {},
+  );
   const [result, setResult] = useState<QuizResult | null>(null);
+
+  useEffect(() => {
+    if (!background) return;
+    try {
+      window.localStorage.setItem("nxthop-home-background", background.id);
+    } catch {
+      // Quiz still works if storage is blocked.
+    }
+  }, [background]);
 
   const question = QUIZ_QUESTIONS[step];
   const progressLabel = `${Math.min(step + 1, QUIZ_QUESTIONS.length)} / ${QUIZ_QUESTIONS.length}`;
@@ -28,7 +52,9 @@ export default function QuizClient() {
     const scored = scoreQuiz(nextAnswers);
     const nextResult: QuizResult = {
       ...scored,
-      answers: nextAnswers,
+      answers: background
+        ? { ...nextAnswers, background: background.id }
+        : nextAnswers,
       completedAt: new Date().toISOString(),
     };
     setResult(nextResult);
@@ -86,6 +112,11 @@ export default function QuizClient() {
   return (
     <div className="mx-auto max-w-2xl">
       <p className="text-sm font-bold text-coral">2-minute quiz · {progressLabel}</p>
+      {background ? (
+        <p className="mt-2 text-sm font-medium text-muted">
+          Starting from {background.name}. Change any answer that does not fit.
+        </p>
+      ) : null}
       <h1 className="mt-2 font-heading text-3xl font-bold">{question.prompt}</h1>
       <p className="mt-2 text-sm font-medium text-muted">{question.helper}</p>
       <div className="mt-6 grid gap-3">
