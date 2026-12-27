@@ -13,7 +13,7 @@ const body = Plus_Jakarta_Sans({
 const heading = Space_Grotesk({
   variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["500", "700"],
+  weight: ["500", "600", "700"],
 });
 
 export const metadata: Metadata = {
