@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useHopBox } from "@/components/HopIndicator";
 import ThemeToggle from "@/components/ThemeToggle";
+import { isPathPageSlug } from "@/data/pathPages";
 import { useLocalSession } from "@/lib/session";
 
 const TABS = [
@@ -93,7 +94,8 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
     );
   }
 
-  if (pathname === "/") {
+  const pathSlug = pathname.startsWith("/") ? pathname.slice(1) : pathname;
+  if (pathname === "/" || isPathPageSlug(pathSlug)) {
     return <>{children}</>;
   }
 
