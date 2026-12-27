@@ -1503,6 +1503,22 @@ export function pathPageHref(slug: PathPageSlug): string {
   return `/${slug}`;
 }
 
+export const QUIZ_SLUG_TO_PATH_PAGE: Record<string, PathPageSlug> = {
+  "help-desk": "help-desk",
+  networking: "networking",
+  cloud: "cloud",
+  cybersecurity: "cybersecurity",
+  "medical-billing-and-coding": "medical-coding",
+  "data-center-tech": "data-center",
+  "telecom-and-voip": "telecom",
+  "health-it": "health-it",
+  "data-entry": "data-entry",
+};
+
+export function pathPageFromQuizSlug(slug: string): PathPageSlug | undefined {
+  return QUIZ_SLUG_TO_PATH_PAGE[slug];
+}
+
 export const PATH_PAGE_CLOUD_BILL = [
   { service: "Website server", last: "$46", current: "$48" },
   { service: "File storage", last: "$12", current: "$12" },

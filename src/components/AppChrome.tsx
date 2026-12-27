@@ -94,8 +94,16 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
     );
   }
 
-  const pathSlug = pathname.startsWith("/") ? pathname.slice(1) : pathname;
-  if (pathname === "/" || isPathPageSlug(pathSlug)) {
+  const designPage =
+    pathname === "/" ||
+    pathname === "/roadmap" ||
+    pathname === "/learn" ||
+    isPathPageSlug(pathname.slice(1)) ||
+    pathname === "/medical-billing-and-coding" ||
+    pathname === "/data-center-tech" ||
+    pathname === "/telecom-and-voip";
+
+  if (designPage) {
     return <>{children}</>;
   }
 

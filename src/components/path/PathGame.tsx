@@ -26,7 +26,11 @@ function ChoiceButton({
   return (
     <button
       type="button"
-      className={className ? `nx-game-choice ${className}` : "nx-game-choice"}
+      className={
+        className
+          ? `nx-brk nx-game-choice ${className}`
+          : "nx-brk nx-game-choice"
+      }
       aria-pressed={pressed}
       data-correct={pressed ? String(index === rightIndex) : undefined}
       onClick={() => onPick(index)}
