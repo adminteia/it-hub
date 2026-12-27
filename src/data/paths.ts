@@ -33,6 +33,8 @@ export interface CareerPath {
     | "keyboard";
   summary: string;
   firstJob: string;
+  gemBadge?: string;
+  whoFor?: string;
 }
 
 export const PATHS: CareerPath[] = [
@@ -95,6 +97,8 @@ export const PATHS: CareerPath[] = [
     summary:
       "Translate visits, diagnoses, and procedures into codes and claims. Healthcare experience transfers well, and many roles can start remote.",
     firstJob: "Medical billing specialist or coding apprentice",
+    gemBadge: "Remote-friendly",
+    whoFor: "Clinic, billing, or careful records work",
   },
   {
     slug: "data-center-tech",
@@ -107,6 +111,8 @@ export const PATHS: CareerPath[] = [
     summary:
       "Rack servers, swap hardware, watch power and cooling, and follow tickets inside the buildings that run cloud and company systems.",
     firstJob: "Data center technician",
+    gemBadge: "Hands-on · No coding",
+    whoFor: "Warehouse, trades, military, or clinic process work",
   },
   {
     slug: "telecom-and-voip",
@@ -119,6 +125,8 @@ export const PATHS: CareerPath[] = [
     summary:
       "Install and support business phones, SIP trunks, and circuits. Customer-facing troubleshooting from retail or field work transfers cleanly.",
     firstJob: "VoIP support technician or telecom field tech",
+    gemBadge: "Low competition",
+    whoFor: "Retail, field service, or dispatch troubleshooting",
   },
   {
     slug: "health-it",
@@ -131,6 +139,8 @@ export const PATHS: CareerPath[] = [
     summary:
       "Support electronic health records, clinic devices, and privacy rules. Clinical or front-desk healthcare experience is a real advantage.",
     firstJob: "Health IT support specialist or EHR support analyst",
+    gemBadge: "Healthcare bridge",
+    whoFor: "Clinical or front-desk healthcare experience",
   },
   {
     slug: "data-entry",
@@ -143,6 +153,8 @@ export const PATHS: CareerPath[] = [
     summary:
       "Enter, clean, and check records with speed and accuracy. It is a practical on-ramp if you want paid computer work while you study a longer IT path.",
     firstJob: "Data entry clerk or records specialist",
+    gemBadge: "Fast paid on-ramp",
+    whoFor: "Admin, retail, or anyone who wants paid computer work",
   },
 ];
 
@@ -157,4 +169,9 @@ export function isPathSlug(value: string): value is PathSlug {
 
 export function getPathBySlug(slug: string): CareerPath | undefined {
   return PATHS.find((path) => path.slug === slug);
+}
+
+export function payAmountFromRange(payRange: string): string {
+  const match = payRange.match(/\$[\d,]+–\$[\d,]+/);
+  return match?.[0] ?? payRange;
 }
