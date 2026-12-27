@@ -83,8 +83,8 @@ export default async function HostedPortfolioPage({
       </p>
       <div className="mb-6 flex flex-wrap items-center gap-2">
         <span
-          className="doodle-pill px-2.5 py-1 text-xs font-bold"
-          style={{ background: "var(--pink)", color: "#14151a" }}
+          className="doodle-pill on-accent px-2.5 py-1 text-xs font-bold"
+          style={{ background: "var(--pink)" }}
         >
           Hosted portfolio
         </span>

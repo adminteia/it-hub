@@ -32,7 +32,9 @@ export default function CertificationBrowser() {
             key={option}
             type="button"
             onClick={() => setTrack(option)}
-            className="doodle-pill px-3 py-1.5 text-xs font-bold transition-transform hover:-translate-y-0.5"
+            className={`doodle-pill px-3 py-1.5 text-xs font-bold transition-transform hover:-translate-y-0.5${
+              track === option ? " on-accent" : ""
+            }`}
             style={{
               background: track === option ? "var(--yellow)" : "var(--surface)",
             }}
@@ -60,7 +62,7 @@ export default function CertificationBrowser() {
                 </h2>
               </div>
               <span
-                className="doodle-pill px-2.5 py-1 text-xs font-bold"
+                className="doodle-pill on-accent px-2.5 py-1 text-xs font-bold"
                 style={{ background: TRACK_COLORS[cert.track] }}
               >
                 {cert.track}

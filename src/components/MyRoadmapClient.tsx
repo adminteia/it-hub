@@ -21,7 +21,7 @@ export default function MyRoadmapClient() {
 
       {matched && matchedRoadmap ? (
         <section className="mt-6 rounded-[28px] bg-coral p-5 text-[#14151a]">
-          <p className="text-xs font-bold uppercase tracking-wide opacity-70">
+          <p className="text-xs font-bold uppercase tracking-wide" style={{ color: "#2a1a16" }}>
             Quiz match
           </p>
           <h2 className="mt-1 font-heading text-2xl font-bold">{matched.name}</h2>

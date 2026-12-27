@@ -26,6 +26,9 @@
 
   --accent: var(--coral);
   --accent-foreground: #14151a;
+  --on-accent: #14151a;
+  --on-accent-muted: #2f3036;
+  --coral-text: #ff8a70;
   --nav-bg: rgba(11, 11, 13, 0.92);
   --login-bg: #2a2a31;
   --login-fg: #f7f7f8;
@@ -55,6 +58,7 @@
   --hero-arrow-bg: #14151a;
   --hero-arrow-fg: #ffffff;
   --banner-icon: #14151a;
+  --coral-text: #b42318;
   color-scheme: light;
 }
 
@@ -81,11 +85,38 @@ html,
 body {
   background: var(--background);
   color: var(--foreground);
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
   font-family: var(--font-body), Arial, Helvetica, sans-serif;
   min-height: 100%;
+}
+
+img,
+svg,
+iframe,
+video {
+  max-width: 100%;
+}
+
+/* Coral is a fill color; links and labels need a theme-aware text token. */
+.text-coral {
+  color: var(--coral-text);
+}
+
+.on-accent,
+.doodle-btn.on-accent,
+.doodle-pill.on-accent,
+.tile-btn.on-accent,
+.tile-pill.on-accent {
+  color: var(--on-accent);
+}
+
+.on-accent .text-muted,
+.on-accent-muted {
+  color: var(--on-accent-muted);
 }
 
 .tile-card {

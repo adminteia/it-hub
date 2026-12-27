@@ -60,7 +60,7 @@ export default async function LessonDetailPage({
 
       <div className="mb-6 flex flex-wrap items-center gap-2">
         <span
-          className="doodle-pill px-2.5 py-1 text-xs font-bold"
+          className="doodle-pill on-accent px-2.5 py-1 text-xs font-bold"
           style={{ background: "var(--yellow)" }}
         >
           {lesson.track}
@@ -71,7 +71,7 @@ export default async function LessonDetailPage({
       </div>
 
       <div
-        className="doodle-card mb-8 inline-block px-5 py-3"
+        className="doodle-card on-accent mb-8 inline-block max-w-full px-5 py-3"
         style={{ background: "var(--yellow)" }}
       >
         <h1 className="font-heading text-2xl font-bold tracking-tight sm:text-3xl">

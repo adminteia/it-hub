@@ -144,7 +144,7 @@ export default function WaitlistForm() {
         <button
           type="submit"
           disabled={loading}
-          className="doodle-btn shrink-0 px-5 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-50"
+          className="doodle-btn on-accent shrink-0 px-5 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-50"
           style={{ background: "var(--yellow)" }}
         >
           {loading ? "Joining…" : "Join the waitlist"}

@@ -25,10 +25,10 @@ export default function JobBoardsPage() {
             className="doodle-card group flex flex-col justify-between p-5"
           >
             <div>
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <h3 className="font-heading font-bold">{board.name}</h3>
+              <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
+                <h3 className="min-w-0 font-heading font-bold">{board.name}</h3>
                 <span
-                  className="doodle-pill px-2.5 py-1 text-xs font-bold whitespace-nowrap"
+                  className="doodle-pill on-accent max-w-full px-2.5 py-1 text-xs font-bold"
                   style={{ background: CARD_COLORS[i % CARD_COLORS.length] }}
                 >
                   {board.bestFor}

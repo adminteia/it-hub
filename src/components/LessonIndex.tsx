@@ -53,7 +53,7 @@ export default function LessonIndex() {
             </p>
           </div>
           <span
-            className="doodle-pill px-3 py-1 text-xs font-bold"
+            className="doodle-pill on-accent px-3 py-1 text-xs font-bold"
             style={{ background: "var(--green)" }}
           >
             {progressPercent}%
@@ -80,7 +80,9 @@ export default function LessonIndex() {
             key={option}
             type="button"
             onClick={() => setTrack(option)}
-            className="doodle-pill px-3 py-1.5 text-xs font-bold transition-transform hover:-translate-y-0.5"
+            className={`doodle-pill px-3 py-1.5 text-xs font-bold transition-transform hover:-translate-y-0.5${
+              track === option ? " on-accent" : ""
+            }`}
             style={{
               background: track === option ? "var(--yellow)" : "var(--surface)",
             }}
@@ -107,7 +109,7 @@ export default function LessonIndex() {
               <div>
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                   <span
-                    className="doodle-pill px-2.5 py-1 text-xs font-bold"
+                    className="doodle-pill on-accent px-2.5 py-1 text-xs font-bold"
                     style={{ background: TRACK_COLORS[lesson.track] }}
                   >
                     {lesson.track}
@@ -123,7 +125,9 @@ export default function LessonIndex() {
               </div>
               <div className="mt-4 flex items-center justify-between gap-3">
                 <span
-                  className="doodle-pill px-2.5 py-1 text-xs font-bold"
+                  className={`doodle-pill px-2.5 py-1 text-xs font-bold${
+                    isComplete ? " on-accent" : ""
+                  }`}
                   style={{
                     background: isComplete ? "var(--green)" : "var(--surface-muted)",
                   }}

@@ -47,7 +47,7 @@ export default function HomeHero() {
 
   return (
     <section className="rounded-[28px] bg-coral px-5 py-5 text-[#14151a] shadow-[var(--shadow)]">
-      <p className="text-xs font-bold uppercase tracking-wide opacity-70">
+      <p className="text-xs font-bold uppercase tracking-wide" style={{ color: "#2a1a16" }}>
         Your matched path
       </p>
       <h2 className="mt-1 font-heading text-2xl font-bold">{path.name}</h2>
