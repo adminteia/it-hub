@@ -71,7 +71,7 @@ export const JOB_ART: Record<JobArtId, string> = {
 const HELP: HomeStop = [
   "help",
   "Help desk support",
-  "Study CompTIA A+. Median pay $62,890.",
+  "Study CompTIA A+. Median pay $61,860.",
 ];
 const NET: HomeStop = ["net", "Network admin", "Study CCNA. Median pay $99,130."];
 const SYS: HomeStop = [
@@ -124,7 +124,7 @@ export const HOME_PEOPLE: Record<HomeAudience, HomeBackground[]> = {
       why: "You explain hard things to people who are frustrated. Good support techs do that all day.",
       now: "Teaching",
       skill: "Explaining, planning, staying calm.",
-      a: ["help", "School IT support", "Study CompTIA A+. Median pay $62,890."],
+      a: ["help", "School IT support", "Study CompTIA A+. Median pay $61,860."],
       b: SYS,
     },
     {
@@ -139,7 +139,7 @@ export const HOME_PEOPLE: Record<HomeAudience, HomeBackground[]> = {
       a: [
         "help",
         "IT support",
-        "Study Security+, common for defense work. Median pay $62,890.",
+        "Study Security+, common for defense work. Median pay $61,860.",
       ],
       b: SEC,
     },
@@ -152,7 +152,7 @@ export const HOME_PEOPLE: Record<HomeAudience, HomeBackground[]> = {
       why: "You work with your hands, read a diagram and care about doing it safely. Networks need cabling and hardware people.",
       now: "Hands-on work",
       skill: "Tools, safety, finding the fault.",
-      a: ["dc", "Field support tech", "Study CompTIA A+. Median pay $62,890."],
+      a: ["dc", "Field support tech", "Study CompTIA A+. Median pay $61,860."],
       b: NET,
     },
     {
@@ -206,7 +206,7 @@ export const HOME_PEOPLE: Record<HomeAudience, HomeBackground[]> = {
       b: [
         "web",
         "Web designer",
-        "Learn HTML, CSS and accessibility. Median pay $99,520.",
+        "Learn HTML, CSS and accessibility. Median pay $104,000.",
       ],
     },
     {
@@ -252,10 +252,10 @@ export const HOME_CORE_PATHS: HomePathCard[] = [
   {
     name: "Help desk",
     like: "You like solving a new puzzle every hour.",
-    pay: "Median pay $62,890",
+    pay: "Median pay $61,860",
     color: "#f5bb52",
     pic: JOB_ART.help,
-    href: "/roadmap/help-desk",
+    href: "/help-desk",
   },
   {
     name: "Networking",
@@ -263,7 +263,7 @@ export const HOME_CORE_PATHS: HomePathCard[] = [
     pay: "Median pay $99,130",
     color: "#6f9bf5",
     pic: JOB_ART.net,
-    href: "/roadmap/networking",
+    href: "/networking",
   },
   {
     name: "Cloud",
@@ -271,7 +271,7 @@ export const HOME_CORE_PATHS: HomePathCard[] = [
     pay: "Usually a second job",
     color: "#bba6f5",
     pic: JOB_ART.cloud,
-    href: "/roadmap/cloud",
+    href: "/cloud",
   },
   {
     name: "Cybersecurity",
@@ -279,7 +279,7 @@ export const HOME_CORE_PATHS: HomePathCard[] = [
     pay: "Median pay $129,180",
     color: "#40dfc0",
     pic: JOB_ART.sec,
-    href: "/roadmap/cybersecurity",
+    href: "/cybersecurity",
   },
 ];
 
@@ -289,42 +289,42 @@ export const HOME_GEM_JOBS: HomeGemCard[] = [
     like: "Turn patient visits into billing codes",
     color: "#ff93b4",
     pic: JOB_ART.code,
-    href: "/roadmap/medical-billing-and-coding",
+    href: "/medical-coding",
   },
   {
     name: "Data center tech",
     like: "Rack, cable and repair servers",
     color: "#f5bb52",
     pic: JOB_ART.dc,
-    href: "/roadmap/data-center-tech",
+    href: "/data-center",
   },
   {
     name: "Telecom and VoIP",
     like: "Keep the phones working",
     color: "#66c6ee",
     pic: JOB_ART.tel,
-    href: "/roadmap/telecom-and-voip",
+    href: "/telecom",
   },
   {
     name: "Health IT",
     like: "Run the systems hospitals rely on",
     color: "#80d58e",
     pic: JOB_ART.hit,
-    href: "/roadmap/health-it",
+    href: "/health-it",
   },
   {
     name: "Data entry",
     like: "Accurate typing, clean records",
     color: "#ffa06a",
     pic: JOB_ART.entry,
-    href: "/roadmap/data-entry",
+    href: "/data-entry",
   },
   {
     name: "Web design",
     like: "Make sites people can use",
     color: "#bba6f5",
     pic: JOB_ART.web,
-    href: "/quiz",
+    href: "/web-design",
   },
 ];
 
@@ -339,7 +339,7 @@ export const HOME_FAQS: HomeFaq[] = [
   },
   {
     q: "Will I have to take a pay cut?",
-    a: "It depends on what you earn now. The US median across all jobs is $50,980. For computer support it is $62,890. New hires usually start below the median.",
+    a: "It depends on what you earn now. The US median across all jobs is $50,980. For help desk work it is $61,860. New hires usually start below the median.",
   },
   {
     q: "Am I too old to start over?",
