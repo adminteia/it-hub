@@ -96,7 +96,7 @@ export default function QuizClient({
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <Link
-            href={`/roadmap/${result.matchedPath}`}
+            href="/roadmap"
             className="rounded-full bg-coral px-4 py-2 text-sm font-bold text-[#14151a]"
           >
             Open my roadmap

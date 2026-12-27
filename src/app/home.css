@@ -7,12 +7,11 @@
   --nx-mode-line: #6b6779;
   --nx-tile-ink: #17151c;
   --nx-orange: #ff7352;
-  background: var(--nx-bg);
-  color: var(--nx-ink);
+  background: transparent;
+  color: inherit;
   font-family: var(--font-body), system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.5;
-  min-height: 100vh;
   width: 100%;
 }
 
@@ -170,10 +169,49 @@
   cursor: pointer;
 }
 
+.nx-audience {
+  position: relative;
+  padding: 5px;
+  border-radius: 22px;
+  background: var(--nx-card);
+}
+
+.nx-audience button {
+  position: relative;
+  z-index: 1;
+  border-color: transparent;
+  background: transparent;
+}
+
 .nx-audience button[aria-pressed="true"] {
   border-color: #ff7352;
   background: #ff7352;
   color: #17151c;
+}
+
+.nx-home-trace {
+  transform-origin: left center;
+  animation: nx-home-trace 0.9s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+@keyframes nx-home-trace {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.nx-audience .nx-hop-pill {
+  transition: top 0.42s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+
+.nx-zone.nx-tiles,
+.nx-zone.nx-paths {
+  display: flex;
+  flex-direction: column;
+}
+
+.nx-zone.nx-tiles {
+  display: grid;
 }
 
 .nx-tiles {
@@ -570,10 +608,6 @@
   font-size: 20px;
 }
 
-.nx-phone-tabs {
-  display: none;
-}
-
 @media (max-width: 640px) {
   .nx-desktop-nav {
     display: none;
@@ -592,39 +626,14 @@
     display: none;
   }
 
-  .nx-home {
-    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  .nx-home-trace {
+    transform-origin: top center;
+    animation-name: nx-home-trace-y;
   }
+}
 
-  .nx-phone-tabs {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 5;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    background: var(--nx-bg);
-    padding: 8px 8px calc(16px + env(safe-area-inset-bottom));
-    font-size: 13px;
-    font-weight: 600;
-    text-align: center;
-  }
-
-  .nx-phone-tabs a {
-    color: var(--nx-soft);
-    text-decoration: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    min-height: 52px;
-  }
-
-  .nx-phone-tabs a[aria-current="page"] {
-    color: inherit;
-    border-radius: 16px;
-    background: var(--nx-card);
+@keyframes nx-home-trace-y {
+  from {
+    transform: scaleY(0);
   }
 }

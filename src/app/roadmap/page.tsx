@@ -1,11 +1,22 @@
-import MyRoadmapClient from "@/components/MyRoadmapClient";
+import { Suspense } from "react";
+import MyRoadmapPage from "@/components/roadmap/MyRoadmapPage";
 
 export const metadata = {
-  title: "My Roadmap",
+  title: "My roadmap",
   description:
-    "Open your free matched IT roadmap, or pick any of the nine nxthop paths.",
+    "Check off each stop on your free IT roadmap and watch the line catch up.",
 };
 
 export default function RoadmapIndexPage() {
-  return <MyRoadmapClient />;
+  return (
+    <Suspense
+      fallback={
+        <main className="nx-wrap" style={{ padding: "48px 16px" }}>
+          <p>Loading your roadmap…</p>
+        </main>
+      }
+    >
+      <MyRoadmapPage />
+    </Suspense>
+  );
 }
