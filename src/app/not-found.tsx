@@ -9,10 +9,10 @@ export default function NotFound() {
         the slug and try again.
       </p>
       <p className="mt-4 flex flex-wrap gap-4 text-sm font-bold">
-        <Link href="/" className="text-coral">
+        <Link href="/" className="pen-link text-coral">
           Home
         </Link>
-        <Link href="/portfolio-builder" className="text-coral">
+        <Link href="/portfolio-builder" className="pen-link text-coral">
           Portfolio Builder
         </Link>
       </p>

@@ -38,7 +38,7 @@ export default function LabVideosPage() {
                 <div className="mb-1 flex items-center justify-between gap-2">
                   <h3 className="font-heading font-bold">{video.title}</h3>
                   <span
-                    className="doodle-pill px-2.5 py-1 text-xs font-bold"
+                    className="doodle-pill on-accent px-2.5 py-1 text-xs font-bold"
                     style={{ background: "var(--green)" }}
                   >
                     {video.topic}

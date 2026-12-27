@@ -53,15 +53,16 @@ export default function PromptBrowser({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search prompts..."
-          className="doodle-card w-full bg-surface px-3 py-2 text-sm font-medium outline-none sm:max-w-xs"
-          style={{ boxShadow: "3px 3px 0 0 var(--ink)" }}
+          className="doodle-input w-full px-3 py-2 text-sm font-medium outline-none sm:max-w-xs"
         />
         <div className="flex flex-wrap gap-2">
           {CATEGORIES.map((c) => (
             <button
               key={c}
               onClick={() => setCategory(c)}
-              className="doodle-pill px-3 py-1.5 text-xs font-bold transition-transform hover:-translate-y-0.5"
+              className={`doodle-pill px-3 py-1.5 text-xs font-bold transition-transform hover:-translate-y-0.5${
+                category === c ? " on-accent" : ""
+              }`}
               style={{
                 background: category === c ? "var(--yellow)" : "var(--surface)",
               }}
@@ -82,7 +83,7 @@ export default function PromptBrowser({
             <div>
               <div className="mb-2 flex items-center justify-between gap-2">
                 <span
-                  className="doodle-pill px-2.5 py-1 text-xs font-bold"
+                  className="doodle-pill on-accent px-2.5 py-1 text-xs font-bold"
                   style={{ background: CARD_COLORS[i % CARD_COLORS.length] }}
                 >
                   {p.category}

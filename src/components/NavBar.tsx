@@ -50,7 +50,9 @@ export default function NavBar() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="doodle-pill inline-block px-3 py-1.5 transition-transform hover:-translate-y-0.5"
+                  className={`doodle-pill inline-block px-3 py-1.5 transition-transform hover:-translate-y-0.5${
+                    active ? " on-accent" : ""
+                  }`}
                   style={{
                     background: active ? link.color : "var(--surface)",
                   }}

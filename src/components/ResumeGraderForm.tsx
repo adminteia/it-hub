@@ -50,13 +50,12 @@ export default function ResumeGraderForm() {
           onChange={(e) => setText(e.target.value)}
           rows={18}
           placeholder="Paste the full text of your resume here..."
-          className="doodle-card w-full bg-surface p-3 text-sm font-medium outline-none"
-          style={{ boxShadow: "3px 3px 0 0 var(--ink)" }}
+          className="doodle-input w-full p-3 text-sm font-medium outline-none"
         />
         <button
           onClick={handleGrade}
           disabled={!text.trim()}
-          className="doodle-btn mt-4 px-4 py-2 text-sm disabled:opacity-40"
+          className="doodle-btn on-accent mt-4 px-4 py-2 text-sm disabled:opacity-40"
           style={{ background: "var(--purple)" }}
         >
           Grade my resume
@@ -76,9 +75,9 @@ export default function ResumeGraderForm() {
         )}
         {result && (
           <div>
-            <div className="doodle-card mb-6 inline-flex items-end gap-3 px-5 py-3" style={{ background: "var(--yellow)" }}>
+            <div className="doodle-card on-accent mb-6 inline-flex items-end gap-3 px-5 py-3" style={{ background: "var(--yellow)" }}>
               <span className="font-heading text-5xl font-bold">{result.score}</span>
-              <span className="mb-1 font-bold text-muted">/ {result.maxScore}</span>
+              <span className="on-accent-muted mb-1 font-bold">/ {result.maxScore}</span>
             </div>
             <div className="space-y-3">
               {result.checks.map((check) => (
@@ -86,7 +85,7 @@ export default function ResumeGraderForm() {
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-sm font-bold">{check.label}</span>
                     <span
-                      className="doodle-pill px-2.5 py-0.5 text-xs font-bold"
+                      className="doodle-pill on-accent px-2.5 py-0.5 text-xs font-bold"
                       style={{
                         background: check.passed ? "var(--green)" : "var(--coral)",
                       }}

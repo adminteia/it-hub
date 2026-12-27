@@ -53,7 +53,9 @@ export default function LoginForm() {
       );
     } finally {
       setLoading(false);
-      router.push("/profile");
+      window.setTimeout(() => {
+        router.push("/profile");
+      }, 450);
     }
   }
 
@@ -89,9 +91,20 @@ export default function LoginForm() {
       <button
         type="submit"
         disabled={loading}
-        className="mt-4 w-full rounded-full bg-coral px-4 py-2.5 text-sm font-bold text-[#14151a]"
+        className={`sent-btn mt-4 w-full rounded-full bg-coral px-4 py-2.5 text-sm font-bold text-[#14151a]${
+          !loading && status && !error ? " is-sent" : ""
+        }`}
       >
-        {loading ? "Continuing…" : "Continue with email"}
+        {!loading && status && !error ? (
+          <>
+            <span aria-hidden="true">✓</span>
+            Sent!
+          </>
+        ) : loading ? (
+          "Continuing…"
+        ) : (
+          "Continue with email"
+        )}
       </button>
     </form>
   );

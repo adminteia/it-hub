@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArrowRelay from "@/components/ArrowRelay";
 import HomeHero from "@/components/HomeHero";
 import { PathBanner } from "@/components/PathArt";
 import { CORE_PATHS, HIDDEN_GEM_PATHS } from "@/data/paths";
@@ -24,7 +25,7 @@ export default function Home() {
           <h2 id="explore-heading" className="font-heading text-xl font-bold">
             Explore IT paths
           </h2>
-          <Link href="/paths" className="text-sm font-semibold text-muted">
+          <Link href="/paths" className="pen-link text-sm font-semibold text-muted">
             See all
           </Link>
         </div>
@@ -33,12 +34,15 @@ export default function Home() {
             <Link
               key={path.slug}
               href={`/roadmap/${path.slug}`}
-              className="tile-card block p-2.5"
+              className="tile-card path-tile arrow-relay-host block p-2.5"
             >
               <PathBanner path={path} />
-              <h3 className="mt-2 px-1 font-heading text-sm font-bold sm:text-base">
-                {path.name}
-              </h3>
+              <div className="mt-2 flex items-start justify-between gap-2 px-1">
+                <h3 className="font-heading text-sm font-bold sm:text-base">
+                  {path.name}
+                </h3>
+                <ArrowRelay className="mt-0.5 text-sm text-coral" />
+              </div>
               <p className="px-1 pb-1 text-xs font-medium text-muted">
                 {path.tagline}
               </p>
@@ -56,10 +60,13 @@ export default function Home() {
             <Link
               key={path.slug}
               href={`/roadmap/${path.slug}`}
-              className="block w-[118px] shrink-0 sm:w-[132px] lg:w-auto"
+              className="path-tile arrow-relay-host block w-[118px] shrink-0 sm:w-[132px] lg:w-auto"
             >
               <PathBanner path={path} square />
-              <h3 className="mt-2 text-sm font-bold leading-tight">{path.name}</h3>
+              <h3 className="mt-2 flex items-start justify-between gap-1 text-sm font-bold leading-tight">
+                <span>{path.name}</span>
+                <ArrowRelay className="mt-0.5 text-xs text-coral" />
+              </h3>
             </Link>
           ))}
         </div>

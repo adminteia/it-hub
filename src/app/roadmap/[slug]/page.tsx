@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ArrowRelay from "@/components/ArrowRelay";
 import RoadmapChecklist from "@/components/RoadmapChecklist";
 import { getPathBySlug, isPathSlug, PATHS } from "@/data/paths";
 import { getRoadmapBySlug } from "@/data/roadmaps";
@@ -99,9 +100,10 @@ export default async function RoadmapDetailPage({
         </div>
         <Link
           href={`/learn?path=${path.slug}`}
-          className="mt-4 inline-flex text-sm font-bold text-coral"
+          className="pen-link arrow-relay-host mt-4 inline-flex items-center gap-1 text-sm font-bold text-coral"
         >
-          More {path.name} lessons, practice, and resources →
+          More {path.name} lessons, practice, and resources
+          <ArrowRelay />
         </Link>
       </section>
     </div>

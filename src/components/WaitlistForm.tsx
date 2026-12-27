@@ -21,6 +21,7 @@ export default function WaitlistForm() {
   const [statusMessage, setStatusMessage] = useState("");
 
   const loading = status === "loading";
+  const sent = status === "success" || status === "already";
 
   function validate(value: string): string | null {
     const trimmed = value.trim();
@@ -143,11 +144,22 @@ export default function WaitlistForm() {
         />
         <button
           type="submit"
-          disabled={loading}
-          className="doodle-btn shrink-0 px-5 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-50"
-          style={{ background: "var(--yellow)" }}
+          disabled={loading || sent}
+          className={`doodle-btn on-accent sent-btn shrink-0 px-5 py-2.5 text-sm disabled:cursor-not-allowed${
+            sent ? " is-sent" : " disabled:opacity-50"
+          }`}
+          style={{ background: sent ? "var(--green)" : "var(--yellow)" }}
         >
-          {loading ? "Joining…" : "Join the waitlist"}
+          {sent ? (
+            <>
+              <span aria-hidden="true">✓</span>
+              Sent!
+            </>
+          ) : loading ? (
+            "Joining…"
+          ) : (
+            "Join the waitlist"
+          )}
         </button>
       </div>
       {fieldError ? (

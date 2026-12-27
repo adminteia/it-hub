@@ -26,6 +26,9 @@
 
   --accent: var(--coral);
   --accent-foreground: #14151a;
+  --on-accent: #14151a;
+  --on-accent-muted: #2f3036;
+  --coral-text: #ff8a70;
   --nav-bg: rgba(11, 11, 13, 0.92);
   --login-bg: #2a2a31;
   --login-fg: #f7f7f8;
@@ -42,7 +45,7 @@
   --surface-muted: #efeae3;
   --surface-elevated: #ffffff;
   --foreground: #14151a;
-  --muted: #6b6b73;
+  --muted: #5f5f67;
   --ink: #14151a;
   --border: rgba(20, 21, 26, 0.08);
   --border-strong: rgba(20, 21, 26, 0.12);
@@ -55,6 +58,7 @@
   --hero-arrow-bg: #14151a;
   --hero-arrow-fg: #ffffff;
   --banner-icon: #14151a;
+  --coral-text: #b42318;
   color-scheme: light;
 }
 
@@ -81,11 +85,38 @@ html,
 body {
   background: var(--background);
   color: var(--foreground);
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
   font-family: var(--font-body), Arial, Helvetica, sans-serif;
   min-height: 100%;
+}
+
+img,
+svg,
+iframe,
+video {
+  max-width: 100%;
+}
+
+/* Coral is a fill color; links and labels need a theme-aware text token. */
+.text-coral {
+  color: var(--coral-text);
+}
+
+.on-accent,
+.doodle-btn.on-accent,
+.doodle-pill.on-accent,
+.tile-btn.on-accent,
+.tile-pill.on-accent {
+  color: var(--on-accent);
+}
+
+.on-accent .text-muted,
+.on-accent-muted {
+  color: var(--on-accent-muted);
 }
 
 .tile-card {
@@ -189,4 +220,223 @@ button:focus-visible {
 
 .safe-bottom {
   padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+.arrow-relay-host .arrow-relay,
+.arrow-relay {
+  position: relative;
+  display: inline-flex;
+  width: 1.05em;
+  height: 1.05em;
+  overflow: hidden;
+  vertical-align: -0.12em;
+}
+
+.arrow-relay span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.28s ease;
+}
+
+.arrow-relay span:last-child {
+  transform: translateX(-130%);
+}
+
+.arrow-relay-host:hover .arrow-relay span:first-child,
+.arrow-relay-host:focus-visible .arrow-relay span:first-child,
+.arrow-relay-host:focus-within .arrow-relay span:first-child {
+  transform: translateX(130%);
+}
+
+.arrow-relay-host:hover .arrow-relay span:last-child,
+.arrow-relay-host:focus-visible .arrow-relay span:last-child,
+.arrow-relay-host:focus-within .arrow-relay span:last-child {
+  transform: translateX(0);
+}
+
+.hero-arrow {
+  display: flex;
+  height: 3rem;
+  width: 3rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--hero-arrow-bg);
+  color: var(--hero-arrow-fg);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.hero-arrow .arrow-relay {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+.pen-link {
+  background-image: linear-gradient(var(--coral-text), var(--coral-text));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 2px;
+  text-decoration: none;
+  transition: background-size 0.28s ease;
+}
+
+.pen-link:hover,
+.pen-link:focus-visible {
+  background-size: 100% 2px;
+}
+
+.hop-track {
+  position: relative;
+}
+
+.hop-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: 999px;
+  background: var(--coral);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.28s ease,
+    width 0.28s ease,
+    height 0.28s ease,
+    opacity 0.16s ease;
+}
+
+.hop-pill.is-ready {
+  opacity: 1;
+}
+
+.hop-track > :not(.hop-pill) {
+  position: relative;
+  z-index: 1;
+}
+
+.tab-hop {
+  position: absolute;
+  top: 0.35rem;
+  left: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--coral);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.28s ease,
+    width 0.28s ease,
+    opacity 0.16s ease;
+}
+
+.tab-hop.is-ready {
+  opacity: 1;
+}
+
+.sent-btn {
+  display: inline-flex;
+  min-width: 8.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s ease;
+}
+
+.sent-btn.is-sent,
+.sent-btn.is-sent:disabled {
+  background: var(--green) !important;
+  color: var(--on-accent) !important;
+  opacity: 1;
+}
+
+.plus-cross {
+  position: relative;
+  display: inline-flex;
+  height: 0.9rem;
+  width: 0.9rem;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.plus-cross span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: currentColor;
+  border-radius: 999px;
+}
+
+.plus-cross span:first-child {
+  width: 0.9rem;
+  height: 2px;
+  transform: translate(-50%, -50%);
+}
+
+.plus-cross span:last-child {
+  width: 2px;
+  height: 0.9rem;
+  transform: translate(-50%, -50%);
+}
+
+.plus-cross.is-open {
+  transform: rotate(45deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .path-tile {
+    transform-origin: center bottom;
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+
+  .path-tile:hover,
+  .path-tile:focus-visible {
+    transform: translateY(-4px) rotate(-1.15deg);
+  }
+
+  .path-tile:nth-child(even):hover,
+  .path-tile:nth-child(even):focus-visible {
+    transform: translateY(-4px) rotate(1.15deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow-relay span,
+  .pen-link,
+  .hop-pill,
+  .tab-hop,
+  .sent-btn,
+  .plus-cross,
+  .path-tile,
+  .tile-btn {
+    transition: none !important;
+  }
+
+  .arrow-relay-host:hover .arrow-relay span:first-child,
+  .arrow-relay-host:focus-visible .arrow-relay span:first-child,
+  .arrow-relay-host:focus-within .arrow-relay span:first-child,
+  .arrow-relay span:last-child {
+    transform: none;
+  }
+
+  .arrow-relay span:last-child {
+    opacity: 0;
+  }
+
+  .path-tile:hover,
+  .path-tile:focus-visible,
+  .path-tile:nth-child(even):hover,
+  .path-tile:nth-child(even):focus-visible {
+    transform: none;
+  }
 }

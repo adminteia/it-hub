@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ArrowRelay from "@/components/ArrowRelay";
 import { getPathBySlug } from "@/data/paths";
 import { getRoadmapBySlug } from "@/data/roadmaps";
 import { useQuizResult } from "@/lib/quizProgress";
@@ -14,7 +15,7 @@ export default function HomeHero() {
     return (
       <Link
         href="/quiz"
-        className="flex items-center justify-between gap-4 rounded-[28px] bg-coral px-5 py-5 text-[#14151a] shadow-[var(--shadow)]"
+        className="arrow-relay-host flex items-center justify-between gap-4 rounded-[28px] bg-coral px-5 py-5 text-[#14151a] shadow-[var(--shadow)]"
       >
         <span>
           <span className="block font-heading text-[1.35rem] font-bold leading-tight sm:text-2xl">
@@ -24,12 +25,8 @@ export default function HomeHero() {
             Your path, certs, time and pay.
           </span>
         </span>
-        <span
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full"
-          style={{ background: "var(--hero-arrow-bg)", color: "var(--hero-arrow-fg)" }}
-          aria-hidden="true"
-        >
-          →
+        <span className="hero-arrow">
+          <ArrowRelay />
         </span>
       </Link>
     );
@@ -47,7 +44,7 @@ export default function HomeHero() {
 
   return (
     <section className="rounded-[28px] bg-coral px-5 py-5 text-[#14151a] shadow-[var(--shadow)]">
-      <p className="text-xs font-bold uppercase tracking-wide opacity-70">
+      <p className="text-xs font-bold uppercase tracking-wide" style={{ color: "#2a1a16" }}>
         Your matched path
       </p>
       <h2 className="mt-1 font-heading text-2xl font-bold">{path.name}</h2>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import ArrowRelay from "@/components/ArrowRelay";
 import { getPathBySlug } from "@/data/paths";
 import { QUIZ_QUESTIONS, scoreQuiz } from "@/data/quiz";
 import { persistQuizResult, type QuizResult } from "@/lib/quizProgress";
@@ -48,7 +49,7 @@ export default function QuizClient() {
             <Link
               key={path.slug}
               href={`/roadmap/${path.slug}`}
-              className="tile-card flex items-center justify-between p-4"
+              className="tile-card arrow-relay-host flex items-center justify-between p-4"
             >
               <span>
                 <span className="block text-xs font-bold uppercase tracking-wide text-muted">
@@ -56,7 +57,10 @@ export default function QuizClient() {
                 </span>
                 <span className="font-heading text-lg font-bold">{path.name}</span>
               </span>
-              <span className="text-sm font-bold text-coral">Open →</span>
+              <span className="inline-flex items-center gap-1 text-sm font-bold text-coral">
+                Open
+                <ArrowRelay />
+              </span>
             </Link>
           ))}
         </div>

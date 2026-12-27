@@ -516,7 +516,9 @@ export default function PortfolioBuilderForm() {
                 <button
                   key={theme}
                   type="button"
-                  className="doodle-pill px-3 py-1.5 text-xs font-bold"
+                  className={`doodle-pill px-3 py-1.5 text-xs font-bold${
+                    draft.theme === theme ? " on-accent" : ""
+                  }`}
                   style={{
                     background: draft.theme === theme ? "var(--yellow)" : "var(--surface)",
                   }}
@@ -532,7 +534,7 @@ export default function PortfolioBuilderForm() {
           <div className="mt-5 flex flex-wrap gap-3">
             <button
               type="button"
-              className="doodle-btn px-4 py-2 text-sm"
+              className="doodle-btn on-accent px-4 py-2 text-sm"
               style={{ background: "var(--blue)" }}
               onClick={downloadHtml}
             >
@@ -540,7 +542,7 @@ export default function PortfolioBuilderForm() {
             </button>
             <button
               type="submit"
-              className="doodle-btn px-4 py-2 text-sm"
+              className="doodle-btn on-accent max-w-full px-4 py-2 text-sm break-all"
               style={{ background: "var(--green)" }}
               disabled={publishStatus === "loading"}
             >
@@ -585,7 +587,7 @@ export default function PortfolioBuilderForm() {
       </div>
 
       <div className="space-y-6">
-        <section className="doodle-card p-5" style={{ background: "var(--yellow)" }}>
+        <section className="doodle-card on-accent p-5" style={{ background: "var(--yellow)" }}>
           <p className="text-xs font-bold uppercase tracking-wide">First-job readiness</p>
           <div className="mt-2 flex items-end gap-3">
             <span className="font-heading text-5xl font-bold">{grade.score}</span>
