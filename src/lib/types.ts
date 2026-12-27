@@ -33,7 +33,8 @@ export type LessonTrack =
   | "Foundations"
   | "IT Support"
   | "Networking"
-  | "Cloud & Security";
+  | "Cloud & Security"
+  | "Hidden Gems";
 
 export interface LessonSection {
   heading: string;
@@ -47,6 +48,7 @@ export interface Lesson {
   summary: string;
   track: LessonTrack;
   readingMinutes: number;
+  pathSlugs?: string[];
   sections: LessonSection[];
   takeaways: string[];
   checklist: string[];

@@ -1,25 +1,61 @@
 @import "tailwindcss";
 
-:root {
-  --background: #fdfbf3;
-  --surface: #ffffff;
-  --surface-muted: #f4f1e6;
-  --foreground: #14151a;
-  --muted: #55565f;
-  --ink: #14151a;
-  --border: #14151a;
+:root,
+[data-theme="dark"] {
+  --background: #0b0b0d;
+  --surface: #16161a;
+  --surface-muted: #1e1e24;
+  --surface-elevated: #1c1c22;
+  --foreground: #f7f7f8;
+  --muted: #9a9aa3;
+  --ink: #f7f7f8;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
 
-  --yellow: #ffc53d;
-  --coral: #ff6452;
-  --purple: #9b8afb;
+  --yellow: #f5c542;
+  --coral: #ff6b4a;
+  --purple: #b7a6f5;
   --blue: #5b8def;
-  --pink: #ff9fc0;
-  --green: #7bd389;
+  --pink: #ff8fb3;
+  --green: #3ddec0;
+  --amber: #f5b942;
+  --cyan: #5ec8f0;
+  --mint: #3ddec0;
+  --lavender: #b7a6f5;
 
-  --accent: var(--blue);
+  --accent: var(--coral);
   --accent-foreground: #14151a;
+  --nav-bg: rgba(11, 11, 13, 0.92);
+  --login-bg: #2a2a31;
+  --login-fg: #f7f7f8;
+  --toggle-bg: #2a2a31;
+  --hero-arrow-bg: #14151a;
+  --hero-arrow-fg: #ffffff;
+  --banner-icon: #14151a;
+  color-scheme: dark;
+}
 
-  --shadow-offset: 4px;
+[data-theme="light"] {
+  --background: #f6f3ee;
+  --surface: #ffffff;
+  --surface-muted: #efeae3;
+  --surface-elevated: #ffffff;
+  --foreground: #14151a;
+  --muted: #6b6b73;
+  --ink: #14151a;
+  --border: rgba(20, 21, 26, 0.08);
+  --border-strong: rgba(20, 21, 26, 0.12);
+  --shadow: 0 10px 28px rgba(20, 21, 26, 0.06);
+
+  --login-bg: #ece7e0;
+  --login-fg: #14151a;
+  --toggle-bg: #ece7e0;
+  --nav-bg: rgba(246, 243, 238, 0.94);
+  --hero-arrow-bg: #14151a;
+  --hero-arrow-fg: #ffffff;
+  --banner-icon: #14151a;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -41,63 +77,90 @@
   --font-heading: var(--font-heading);
 }
 
+html,
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+body {
   font-family: var(--font-body), Arial, Helvetica, sans-serif;
-  background-image: radial-gradient(var(--border) 1px, transparent 1px);
-  background-size: 28px 28px;
-  background-position: -10px -10px;
+  min-height: 100%;
 }
 
-@media (prefers-color-scheme: dark) {
-  body {
-    background-image: none;
-  }
-}
-
-/* Hand-drawn card: thick black border + hard offset shadow */
-.doodle-card {
-  border: 2.5px solid var(--ink);
-  border-radius: 14px;
-  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--ink);
+.tile-card {
+  border: 1px solid var(--border);
+  border-radius: 22px;
   background: var(--surface);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: var(--shadow);
 }
 
-.doodle-card:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: calc(var(--shadow-offset) + 2px) calc(var(--shadow-offset) + 2px) 0 0 var(--ink);
+.tile-pill {
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.tile-btn {
+  border-radius: 14px;
+  font-weight: 700;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.tile-btn:hover {
+  transform: translateY(-1px);
+}
+
+.tile-btn:active {
+  transform: translateY(1px);
+}
+
+.tile-input {
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.tile-input:focus-visible,
+.tile-btn:focus-visible,
+.tile-pill:focus-visible,
+.tile-card:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
+}
+
+.tile-input:disabled,
+.tile-btn:disabled {
+  opacity: 0.55;
+}
+
+/* Existing class names kept so portfolio, lessons, and other tools keep working. */
+.doodle-card {
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .doodle-pill {
-  border: 2px solid var(--ink);
+  border: 1px solid var(--border);
   border-radius: 999px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .doodle-btn {
-  border: 2.5px solid var(--ink);
-  border-radius: 10px;
-  box-shadow: 3px 3px 0 0 var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
   font-weight: 700;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-
-.doodle-btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 0 var(--ink);
-}
-
-.doodle-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 0 0 0 0 var(--ink);
+  background: var(--surface-muted);
+  color: var(--foreground);
 }
 
 .doodle-input {
-  border: 2.5px solid var(--ink);
-  border-radius: 10px;
-  box-shadow: 3px 3px 0 0 var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
   background: var(--surface);
   color: var(--foreground);
 }
@@ -106,11 +169,24 @@ body {
 .doodle-btn:focus-visible,
 .doodle-pill:focus-visible,
 .doodle-card:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--coral);
   outline-offset: 3px;
 }
 
 .doodle-input:disabled,
 .doodle-btn:disabled {
   opacity: 0.55;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.safe-bottom {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
 }

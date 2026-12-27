@@ -1,78 +1,44 @@
 # nxthop
 
-nxthop (`nxthop.io`) helps people move from any industry into tech.
+nxthop (`nxthop.io`) helps people find a practical way into IT.
 
-This Next.js app includes a career-changer landing page with an email waitlist, beginner skill lessons, an entry-level certifications hub, interview prompts, a job board directory, a resume grader, and a portfolio builder.
+This Next.js app is a mobile-first Dark Tiles experience: a free 2-minute quiz, nine free career roadmaps, bite-size lessons, and a profile that works without a paid login. Existing tools such as the portfolio builder and hosted `/p/[slug]` pages stay available.
 
 ## Getting Started
-
-First, run the development server:
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Lessons and certifications
+## Main routes
 
-- `/lessons` lists starter lessons with track filters and browser-saved completion progress.
-- `/lessons/[slug]` is a lesson detail page with takeaways, a mini-checklist, and a complete toggle.
-- `/certifications` compares six entry-level certifications and links to official or well-known free study resources.
-- Lesson and certification pages include a "Was this helpful?" form that posts to `POST /api/feedback`.
+- `/` — Home with the quiz tile, core IT paths, and hidden-gem paths
+- `/quiz` — 2-minute quiz that recommends a path across all nine options
+- `/roadmap` — My Roadmap tab: matched path, or pick any free roadmap
+- `/roadmap/[slug]` — Timeline, pay range, checkable milestones, certs, and lessons
+- `/learn` — Lessons, cert study guides, practice questions, and labeled resources (`?path=<slug>` works)
+- `/lessons/[slug]` — Lesson detail pages
+- `/profile` — Quiz match, progress, theme, Portfolio Builder, and optional email login
+- `/login` — Email sign-in that works without third-party auth keys
+- `/portfolio-builder` and `/p/[slug]` — Existing portfolio tools
+
+Quiz results and roadmap checkboxes save in `localStorage`. Theme preference also persists there, with a bootstrap script to avoid a light/dark flash.
+
+## Quiz results API
+
+`POST /api/quiz-results` stores an optional copy of a quiz result when Supabase is configured and `supabase/migrations/0004_create_quiz_results.sql` has been applied. If the table or env vars are missing, the route returns success with `stored: false` so the browser flow still works.
 
 ## Portfolio Builder
 
-- `/portfolio-builder` grades a career-changer portfolio with a rule-based first-job checklist, previews the site, downloads a standalone HTML file, and can publish to `/p/[slug]`.
-- The grader does not require an LLM API key. An optional model layer can wrap `gradePortfolio` later.
-- Publishing needs `supabase/migrations/0003_create_portfolios.sql` applied to the Supabase project, plus the same service-role env vars as the waitlist.
+- `/portfolio-builder` grades a career-changer portfolio, previews the site, downloads HTML, and can publish to `/p/[slug]`.
+- Publishing needs `supabase/migrations/0003_create_portfolios.sql` plus the service-role env vars.
 
-`POST /api/portfolios` accepts:
+## Waitlist and feedback
 
-```json
-{ "slug": "optional-custom-slug", "data": { "fullName": "Jordan Hale", "theme": "nxthop" } }
-```
-
-Expected success response:
-
-```json
-{ "slug": "jordan-hale", "url": "/p/jordan-hale", "score": 82, "grade": "B" }
-```
-
-`GET /api/portfolios/[slug]` returns the published portfolio, or `404` if it is missing.
-
-## Lab Videos
-
-Lab Videos is hidden from navigation and the landing page until `src/data/labVideos.ts` contains at least one video. The `/lab-videos` route and page component stay in the codebase. Add videos to that file to show Lab Videos in the UI again.
-
-## Waitlist
-
-The landing page form posts JSON to `POST /api/waitlist`:
-
-```json
-{ "email": "<trimmed email>" }
-```
-
-with `Content-Type: application/json`. The API route is implemented separately.
-
-Expected responses:
-
-- `201`: `{ "ok": true, "alreadyJoined": false, "message": string }` for a new signup
-- `200`: `{ "ok": true, "alreadyJoined": true, "message": string }` when the email is already on the waitlist
-- `400` and other error statuses: `{ "ok": false, "error": string }`
-
-## Feedback
-
-Lesson pages send `contentType: "lesson"` and the lesson slug. Certification cards send `contentType: "certification"` and the certification id, such as `comptia-a-plus`.
-
-```json
-{ "contentType": "lesson" | "certification", "slug": string, "helpful": boolean, "note"?: string }
-```
-
-Expected responses:
-
-- `201`: `{ "ok": true, "message": "Thanks for the feedback!" }`
-- `400`, `503`, and `500`: `{ "ok": false, "error": string }`
+- `POST /api/waitlist` accepts `{ "email": "<trimmed email>" }`
+- `POST /api/feedback` accepts lesson or certification helpfulness feedback
 
 ## Scripts
 

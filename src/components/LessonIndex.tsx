@@ -11,6 +11,7 @@ const TRACK_COLORS: Record<LessonTrack, string> = {
   "IT Support": "var(--blue)",
   Networking: "var(--coral)",
   "Cloud & Security": "var(--purple)",
+  "Hidden Gems": "var(--pink)",
 };
 
 export default function LessonIndex() {
