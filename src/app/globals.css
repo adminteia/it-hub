@@ -2,10 +2,10 @@
 
 :root,
 [data-theme="dark"] {
-  --background: #14110f;
-  --surface: #1e1a17;
-  --surface-muted: #28231f;
-  --surface-elevated: #241f1c;
+  --background: #1a1613;
+  --surface: #26211c;
+  --surface-muted: #312b25;
+  --surface-elevated: #2c2621;
   --foreground: #f8f4ef;
   --muted: #c2b8ae;
   --ink: #f8f4ef;
@@ -29,10 +29,10 @@
   --on-accent: #14151a;
   --on-accent-muted: #2f3036;
   --coral-text: #ff8a70;
-  --nav-bg: rgba(20, 17, 15, 0.92);
-  --login-bg: #322b26;
+  --nav-bg: rgba(26, 22, 19, 0.92);
+  --login-bg: #3a322c;
   --login-fg: #f8f4ef;
-  --toggle-bg: #322b26;
+  --toggle-bg: #3a322c;
   --hero-arrow-bg: #14151a;
   --hero-arrow-fg: #ffffff;
   --banner-icon: #14151a;
@@ -259,7 +259,7 @@ video {
   background:
     linear-gradient(
       165deg,
-      color-mix(in srgb, var(--path-accent, var(--coral)) 26%, var(--surface)) 0%,
+      color-mix(in srgb, var(--path-accent, var(--coral)) 30%, var(--surface)) 0%,
       var(--surface) 62%
     );
   box-shadow:
@@ -273,8 +273,8 @@ video {
   background:
     linear-gradient(
       165deg,
-      color-mix(in srgb, var(--path-accent, var(--coral)) 28%, #fff) 0%,
-      #fff 64%
+      color-mix(in srgb, var(--path-accent, var(--coral)) 32%, #fff) 0%,
+      #fff8f2 64%
     );
 }
 
@@ -298,7 +298,7 @@ video {
 .gem-kicker {
   display: block;
   margin-bottom: 0.15rem;
-  color: var(--muted);
+  color: var(--foreground);
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.04em;
